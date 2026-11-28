@@ -1,5 +1,198 @@
 # M11 gates
 
+## Current round-two checkpoint (28 November 2026, ADR0048)
+
+This table supersedes historical status/prerequisite claims below, not
+their measurements. Final aggregate/deployment proof is recorded in
+`r2-reconcile-M11.json`. Builds/readiness do not close human acceptance.
+
+| Gate | Verdict | Latest evidence and denominator |
+| --- | --- | --- |
+| G1 | failed | Interleaved candidate Model2959/4458ms,n71; questions2973/4609ms,n54, M10 questiontail+12.94%. Rules3211/4357ms,n71/questions3347/4537ms,n53 fail guides;1second unmet. Candidatefalse; later default points and all historical failures retained |
+| G2 | not_run | Native attribution/guest acoustic acceptance n0; roster-first tests are not real voices. Portal author subset measured separately inG3 |
+| G3 | measured | Final actual authenticated approver/write/audit n1, item1 revision84; mandatory verify8/8 after one external transport retry. Teams/Copilot card/user acceptance n0 |
+| G4 | failed | Final strict native OCR52/53 each1080/480; compact20px below24px; copiedTCP first/change/reconnect max153.51/113.80/147.02ms,n10each is not SDK/Teams delivery. Actual guest/mobile/encoder/recovery n0. Guarded retro30/30 separate from retained29/30 |
+| G5 | not_run | Actual Copilot five-skill positive/negative/streaming turns n0; package/catalogue and local tests are prerequisites only |
+| G6 | not_run | Native unattended stored-link joins0/10; HTTPS/renderer readiness is not joining or organiser RSC |
+| G7 | measured | Latest frozen112synthetic cases; dates48/48/calendar40/40, intent/items/kinds111/112 each, errors/missing/escapedids0. Historical75%,n8 and39/48 failures retained. Real employee/CI/IQ quality n0 |
+| G8 | failed | Latest zavag9/westus3 full cycles0/2; prompt-only fresh200/same-name404 and differentARM-ID404,n1each; cross-name reuse404/404 versus fresh unequal-name200,n1each. No safe repair; earlierzavag8 full1/2 historical and26-resource group disposed |
+| G9 | measured | Historical3concurrent sessions/36turns/3audit chains; actual member/no-member/multi-team/other-tenant isolation matrix n0 |
+| G10 | not_run | Real retrieval/citations/permission-negative/prebrief/evaluation n0; exact8a-fixtures.md missing and real boundary unbuilt. Consent/adminOBO complete |
+| G11 | not_run | Content/source/billing/owner/negative queries n0; metadataOBO2/init2/tools-list1/12tools is not retrieval or spending approval. Consent complete |
+
+Delivered: audit/hop/name/approved atomic reset surfaces and per-item
+storage (zero413/5,400records/300syntheticstandups,max8,672bytes).
+The portal has two configured tests. This checkpoint uses m11-p13-iq
+runtime plus documentary PR25 evidence; its separate g9 hook changes
+are not promoted here. All previous full-suite counts/images below are
+historical, not this final deployment's proof.
+
+Final aggregate1196 unique checks passes:1100 .NET,13 bridge unit,
+2 portal,16 knowledge-tool,53 pure hooks/parsers and12 E2E.
+Retrospective6/6 first; two standup visual-close cancellations are retained,
+then corrected fixture6/6 (same eight-minute bound and all assertions).
+Final UI Closed/leave delivery is not fixed: FILM-CLOSE-UX stays open.
+Final verification's first5/8 failed on external Socket10054, with no
+completed run; one unchanged retry8/8. Latest default Direct3971/5036ms,
+n7/questions4331/5036ms,n5, zero talk-overs; inherited3472/5194ms,n12/
+questions3537/5194ms,n9 remains. Worse medians and unequal single cohorts
+prove neither parity nor causality; G1 remains failed.
+
+## G8 fourth investigation: zavag9/westus3 (ADR0047)
+
+**G8 remains failed; fresh full cycles0/2.** This is a completed bounded
+investigation, not a greenfield success or a source-only repair claim.
+Protected deployments are untouched; Direct/Acs/Share, Simulated Room,
+native non-recording and false optimisation remain unchanged.
+
+### Attempt2: new namespace and parent-key discrimination
+
+| New control | Measured outcome; n=1 per incarnation |
+| --- | --- |
+| Prompt-only fresh namespace, genuine model deployment | POST200/read200,35.382s; no hosted runtime or inference |
+| Prompt-only same-name recreation, same full ARM ID | After89.229s exact teardown/purge, new account/project internal IDs; POST404/read404,22.357s |
+| Prompt-only same-name recreation, different resource group | After78.412s further disposal/purge, different full ARM ID; POST404/read404,17.650s. Immediate outcome only, not another long wait |
+| Third incarnation disposal |79.280s; both exact owned scratch groups and recorded deleted-account names absent |
+| Reused account name, fresh advertised custom subdomain | POST404/read404,18.125s; exact purge83.366s |
+| Fresh account name, reused advertised custom subdomain | POST404/read404,21.414s; exact purge81.414s; third owned group/two recorded deleted-account names absent |
+| Fresh account and fresh unequal advertised custom subdomain | Positive control POST200/read200,31.561s; exact teardown/purge87.570s |
+| Final attempt2 scratch footprint | Four unique owned groups/five scoped deleted-account names absent; no directory-cascade claim |
+| Resource Health | Unknown6/6, not proof of availability or application readiness |
+
+The failure reproduces without a hosted container, hosted SDK or image
+pull. Reusing the same full ARM ID is not necessary for the immediate404.
+This narrows the service namespace boundary but does not identify an
+internal implementation or a safe same-input hook repair.
+The successful fresh unequal-name positive control rules out unequal names
+alone as the explanation for both cross-name failures. Changing only one
+alias is insufficient in these immediate controls; no specific backend key,
+cache or tombstone implementation is proved. All six incarnations have
+one actual creation/read pair; no new persistence windows or SDK retries.
+The orthogonal account-name/custom-subdomain control is recorded in the
+[new iteration ledger](g8-proof-4-attempt2-evidence.json); changed domains
+are never G8 cycle credit or a shipped workaround. The attempt1 ledger and
+completed three-hour windows remain unchanged.
+All three required builds pass, .NET zero warnings/errors; no full suites
+or protected-environment latency reruns. Added fixed costUSD0/hour,
+actual GlobalStandard capacity1/token-priced model, inference0/hosted0.
+Fresh consent authority remains the separately documented human gate;
+no consent or privilege read loop is repeated.
+The bounded attempt2 investigation is complete, but the safe repair and
+two identical-input zavag9 cycles remain incomplete0/2. No exposed,
+documented Basic namespace reset is established; Standard/BYO host
+recovery is not silently substituted. Two corrected local harness defects
+are retained separately from platform outcomes. No hook repair is shipped.
+The complete attempt2 ledger contains193 requests/39 events, six actual
+creation/read pairs and all cleanup iterations; final owned absence is
+18:19:47UTC. Attempt1's1719-request ledger is retained, not recollected.
+
+| Minimal control | Measured boundary / current outcome |
+| --- | --- |
+| Initial Services frontend accounts A/Q | Hosted metadata POST200 in17.25/17.56s; not Active/invocation proof |
+| Raw parent delete |409 until explicit project deletion; supported child-before-parent order adopted |
+| Fresh initial project propagation | Initial404 recovers200 without mutation; not every404 is the persistent defect |
+| Exact recreated A/account/project | Original three-hour window10801.987s completes:89 v1 samples,88 Project-not-found/one expired-token401; credential gap retained, no recovery. Compatibility lookup also404 |
+| Changed project only under recreated A | Original account, changed project lookup200 |
+| New account B, original project name | Lookup200; rules out a globally unique project-name explanation |
+| Ten-minute quiet period after Q purge | Original three-hour window10801.147s completes:89 v1 samples,88 Project-not-found/one expired-token401; credential gap retained, no recovery |
+| Wait for deleted project mapping |60five-second reads still404; candidate deletion predicate not satisfied |
+| Alternate advertised Account frontend A | Lookup200 while Services404; hosted POST200/20.35s, later ImageError without project AcrPull, not a working version |
+| Primed Account frontend C, real SDK | First Active32943ms; create-to-readback60.791s, purge84.251s; second exact-name recreation404 on both read prechecks. Second SDK create was not attempted; no end-to-end alias repair established |
+| Old name release R | DNS NXDOMAIN followed by a resolving read without recreation; one DNS failure is not stable release |
+| Stable DNS release R | Both hostnames NXDOMAIN twice/two minutes apart, active/deleted ARM404; exact recreated project still404. Release predicate disproven |
+| Current ARM API2026-11-01 E | First Active31820ms/create57.991s, purge80.409s; second lookup fails52/52 five-second reads |
+| Account-only explicit Agents host C | Documented PUT201/readSucceeded200 in1.50/0.58s; project lookup still404. No BYO/storage or shipped capability host |
+| Default versus non-default F | First target Active32839ms/create68.753s; parent DELETE504, absence read back before purge/recreation; second target fails52/52 reads |
+| Confirmed project routing removal G | First create-to-Active-readback65.179s, purge90.892s; observed exact Project-not-found before parent deletion; second lookup fails52/52 |
+| Unprimed default project under recreated F | Canonical default-project Agents lookup200 while previously used target404; documented _project alias404, not an accepted fallback |
+| Other project services under recreated C | Connections/deployments200 while Agents404; failure is not all project services |
+| Request revalidation C | HostedAgents=V1Preview and no-cache/Pragma reads both404; no header workaround |
+| Current ContainerAgents=V1Preview A/C | Documented opt-in also404 on both; not a feature-header repair |
+| Documented purge API2021-04-30 H | First actual Active; second52/52 lookup failures |
+| Project-only recreation I | Parent internalId unchanged, new projectId; two actual Active cycles51.173s/101.322s, child teardown12.840s; not full empty proof |
+| Reset failed recreated project G | Same current parent, same project name, new projectId; bounded readback still fails, not a recovery |
+| Explicit container stop T | First Active37540ms; documented container GET/POST404 before any purge, so no completed-stop lifecycle result |
+| Equivalent scoped Foundry User refresh E |53/53 lookup404 including prerequisite; temporary redundant entitlement removed/read404 at15:04:07UTC, not a repair |
+| Authoritative subdomain release H | Current2024-10-01 predicate true twice/two minutes apart after active/deleted absence,121.715s; third incarnation fails52/52 lookup reads. Domain reservation release is not Agents namespace recovery |
+| Endpoint disable and explicit last-version deletion T | Documented disable204/state-disabled200, version-delete200 and live empty-project200; generic agent-delete404 rejected. Same-name recreation still fails52/52 reads |
+| Recover failed current account E without purge | Documented restore201 preserves parent internalId149a6e3c69374c92a7c347df422857b8; same-name recreated child fails52/52 reads, not recovery or full-empty credit |
+| Audit positive controls C | Connections/deployments200 versus Agents404; another900s before owned-only metadata query still yields zero rows, not backend diagnosis or confirmed emission |
+| Direct create after failed lookup H | Primary v1 POST200/23.510s creates version1, new blueprint/default identity; immediate primary version GET404. Completed paired readback: primary26/26 Project-not-found, alternate26/26 Active; no full repair credit |
+| Actual create-first SDK U, Services frontend | First Active32810ms/create57.969s/purge84.967s; second exact-name SDK CreateAgentVersion itself returns404 Project-not-found, without a read precheck |
+| Actual create-first SDK V, Account frontend | First Active31511ms/create51.131s/purge82.249s; second exact-name SDK CreateAgentVersion itself returns404 Project-not-found, without a read precheck |
+| SDK/raw equivalence controls U | Captured SDK POST uses v1 and the same hosted definition/protocols; caller/tenant/audience match explicit CLI. Raw POST on this exact failed incarnation also404/0.482s; no SDK-only defect established |
+| Changed agent name under failed U | New owned agent-name POST still404/0.699s with same account/project; failure is not confined to the old agent name |
+| Exact C directory audit targets | Seven owned targets/36entries: three agent-associated principals/two applications record successful hard-delete before parent purge; old project/account managed principals record removal. Complete current directory absence is not assumed |
+| First primary create A/Q after original windows | Both still404 after complete three-hour read windows,0.449/0.477s; accepted H creation is not a general aged-create repair |
+| Authorised scratch disposal |30-resource group and all14 recorded active/deleted Foundry names absent,1140.563s; no full-empty-cycle credit |
+| Authorised retired zavag8 disposal |26-resource group and one active/deleted Foundry name absent,1564.758s, completed17:51:11UTC; no full-empty-cycle credit |
+| Final zavag9 footprint |Group404 at17:51:12UTC; never provisioned, VM deallocation not applicable. No directory/Key Vault soft-delete absence claim |
+
+Actual portal consent403 `Authorization_RequestDenied` at13:48:13UTC and
+dedicated media app write403 at13:52:23UTC are separate authority failures,
+not the provider defect. Original privileged reads complete19/19 successfully
+over10831.262seconds, with no Global Administrator observed; final exact
+principal read17:04:37UTC returns four roles/no next page, neither GA nor PRA.
+Exact
+action/requests are in DEPLOY.md. Eighteen focused cleanup
+checks and21greenfield checks pass; all three builds pass, solution
+zero warnings/errors. No full suites or new latency probes are run.
+The isolated hosted tool's existing NU1603 warning, Bicep's existing
+dependsOn warning and portal's existing bundle advisory remain visible.
+[Credential-free request/event evidence](g8-proof-4-evidence.json)
+records every collected iteration and actual internal IDs; bounded
+collection is complete, repairProven=false/fullEmptyCycles=0.
+The deployer already inherits Foundry User and
+Owner; a temporary equivalent scoped role failed and was removed, and no
+role workaround is shipped. Current first-party westus3
+retail meters confirmUSD0.0994/vCPU-hour and0.0118/GiB-hour:
+1CPU/2GiB is0.1230 per aggregate active-session-hour, not an estimate of
+billed idle/deployment time. S0 account/project/group/role objects add
+USD0/hour fixed; no new model deployments or hosted invocations.
+Current scoped AppLens reports Foundry unsupported, not a diagnosis.
+Audit-only collection uses an existing retired owned workspace; six failed
+Agents reads and the final query's zero rows provide no cause or confirmed
+Agents Audit emission. No request content capture or new workspace.
+DefinitionUSD0/hour fixed, ingestion variable. A second metadata-only query
+after successful service controls and900s also returns zero rows.
+The original A/Q polls encounter401 near credential expiry. One standard
+renewal restores authorised404 reads; proactive UTC-expiry renewal continues
+the original deadlines. The interruption remains evidence, not91/91 invented
+samples. No lifecycle repair is shipped.
+The C alias conclusion is corrected: its second SDK create was gated by a
+failed read precheck, not executed. H now demonstrates accepted primary
+creation and an actual Active version readable through the alternate
+frontend despite primary Project-not-found. This is read/write/frontend
+divergence, not proof that a new project lacks every agent resource.
+Actual create-first same-name SDK controls on U/V both fail at second
+creation. H's accepted write is a different incarnation/time control,
+not evidence that raw REST or an alternate frontend repairs U/V.
+Current retired zavag8 inventory is copied before disposal:26 ARM resources
+at15:12:21UTC, including a storage Event Grid system topic, and media VM
+PowerState/deallocated. The earlier25-resource snapshot stays historical;
+no new topic was provisioned by this investigation. Its registry/workspace
+remain until dependent experiments finish.
+Final source builds pass again: solution36.921s wall time, zero warnings/errors,
+actual portal/bridge production builds and18/21 focused checks pass. Printed
+negative fixture FAIL lines are expected cases, not live SKU/quota failures.
+An additional server-filtered exact-principal/Global-Administrator read
+returns zero assignments/no next page at15:39:23UTC; original ten-minute
+reads still continue to their three-hour bound.
+
+| Gate | Current fourth-attempt verdict; other measurements retained |
+| --- | --- |
+| G1 | Failed; inherited Direct3472/5194ms,n12/questions3537/5194ms,n9, not rerun on protected environment |
+| G2 | Native attribution/guest acoustic acceptance not_run,n0 |
+| G3 | Prior measured approved revision83/audit,n1; fresh zavag9 writes not_run,n0 |
+| G4 | Failed strict native OCR52/53; real guest/SDK delivery not_run,n0 |
+| G5 | Actual Copilot acceptance not_run,n0 |
+| G6 | Actual native joins not_run,0/10; readiness is not join acceptance |
+| G7 | Prior synthetic112/date48/calendar40 measured;48/48 and40/40, not rerun |
+| G8 | Failed; current zavag9 full cycles0/2; earlier successful1/2 remains historical |
+| G9 | Prior3sessions/36turns/3audit chains retained; new live multi-team matrix not_run |
+| G10 | Grounded permission/citation/latency fixture not_run,n0 |
+| G11 | Work IQ content/scoping/billing/owner fixture not_run,n0 |
+
 ## Round 2 knowledge (ADR0046)
 
 G10 remains **not_run,n0** for real retrieval, correct citations, uncited

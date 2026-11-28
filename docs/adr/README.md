@@ -47,8 +47,12 @@ mean every live gate passed. Historical measurements remain in their ADRs.
 | [0037](0037-guarded-demo-reseed-publication.md) | Explicit demo opt-in, approved recoverable ADO baseline and atomic application publication |
 | [0038](0038-greenfield-proof-westus3.md) | Fresh westus3 greenfield proof with protected-environment lifecycle guards |
 | [0039](0039-managed-voice-live-deployment-quota.md) | Managed Voice Live does not require unused standalone Azure OpenAI deployment quota |
+| [0040](0040-team-partitioned-record-storage.md) | Per-record cards/follow-ups/activities, create-only migration and bounded team/session reads |
 | [0041](0041-verbatim-revised-date-resolution.md) | Verbatim revised-date selection and deterministic team-local calendar resolution |
 | [0042](0042-whole-team-floor-and-roster-audio.md) | Replay whole-team phases and preserve quieter verified roster audio |
 | [0043](0043-required-retrospective-circle-back.md) | Mandatory circle-back instruction and real-model fidelity measurement |
+| [0044](0044-direct-latency-critical-path.md) | Preparation candidate retained false because question tails and Rules miss M10 guides |
 | [0045](0045-native-board-content-and-delivery.md) | Native content/legibility and real delivery, not Chromium raster identity |
 | [0046](0046-knowledge-persona-probe-and-missing-fixtures.md) | Fail-closed persona/evaluation tooling; missing approved fixtures keep real knowledge spike and consumers blocked |
+| [0047](0047-hosted-project-recreation.md) | Evidence-first westus3 hosted-project lifecycle diagnosis and exact zavag9 proof scope |
+| [0048](0048-round-two-reconciliation-and-filming-boundary.md) | Final aggregate validation, preserved defaults and separate real-person filming acceptance |

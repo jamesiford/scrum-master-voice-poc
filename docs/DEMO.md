@@ -1,5 +1,76 @@
 # Demo runbook
 
+## Final round-two filming handoff (28 November 2026)
+
+Use Acs/Share/Direct for the saved-follow-up story, with the Simulated Room
+labelled fallback. Audit chain, measured Live per-hop p50/p95/n, readable
+speaker/guest names and Admin atomic re-seed are delivered.
+Per-item storage fixes the growing-document413 failure; do not use the
+legacy reset as a workaround. After the final verification, use a new
+approved re-seed operation and retain its id before preparing any take.
+The current checkpoint/result is `gates/r2-reconcile-M11.json`; historical
+operation67ad9b4c and images below are not the new final state.
+
+The final completed operation is
+`9cbda2bd-55c3-43e1-ab8e-c0d899ce623d`:29 existing items restored,
+Payments sessions/follow-ups/cards0/0/0 and three active cast members.
+Its no-op replay preserves all29 ADO revisions and approval records;
+45 prior item1 comments remain. Runtime source6dd005b is ready on API/
+portal103 and bridge11; mandatory verify8/8, actual approver revision84.
+Do not rerun verification after this clean reset before a take, because
+it deliberately creates a standup and writes an approved comment.
+Native VM is Deallocated after the single final verification allocation;
+API/bridge remain ready/HTTP200. Obtain new scoped allocation authority
+before any native rehearsal. Do not spend the previous authority twice.
+
+Scout must still run the real-person acceptance: ten native unattended
+joins; distinct roster/guest attribution and overlaps; audible barge-in
+including protected opening/recap; automatic board visibility for every
+guest/mobile participant, content/legibility and<=2second updates/recovery;
+five Copilot skills with genuine positive/negative/streaming cases; and the
+member/no-member/multi-team/other-tenant isolation matrix. Retain sample
+counts, session/full correlation ids, actual revisions and failures.
+Native remains non-recording and cannot demonstrate saved spoken proposals.
+G1/G4/G8 remain failed; synthetic date48/48 and guarded retro30/30
+do not close human acceptance. Obtain the exact authorised source/persona/
+billing fixtures before IQ consumers; consent/catalogue is already complete.
+Do not edit the OneDrive Presenter Pack or manufacture persona evidence.
+
+**FILM-CLOSE-UX, Scout:** verify the default ACS room's final Closed/leave
+experience against Edition B before capture. Two scripted visual-close
+waits timed out despite saved Ended/full recap; one diagnostic stream lacks
+the final Closed/leave frame. The corrected E2E fixture follows GateRunner's
+saved lifecycle, not proof that this UI defect is repaired. Check the portal
+session/audit to distinguish saved completion from missing client delivery;
+do not present a visibly worse close as an accepted trade-off.
+
+## G8 fourth investigation
+
+Attempt2's prompt-only reproduction and different-resource-group control
+still fail after account recreation. They do not supply a runnable zavag9
+demo or justify changing names/endpoints between takes. No presenter
+action, protected deployment or default adapter changes.
+The fresh unequal-name positive control works, but both reused-alias
+controls fail. Scratch cleanup is complete; the safe repair and full proof
+remain incomplete. Do not present this causal evidence as a G8 pass.
+
+Fresh zavag9 is not yet a proven demo deployment: full empty cycles0/2.
+Do not substitute alternate Foundry hostnames, rotate names, bypass
+project404 cleanup or ask the presenter to wait manually. Actual
+create-first SDK controls fail at second creation on both frontends.
+An accepted H write with alternate Active/primary404 readback is not
+two repeatable full cycles or a demonstrated endpoint repair.
+DEPLOY.md/ADR0047 record bounded diagnosis and the exact fresh consent
+authority. Existing Direct/Acs/Share and Simulated Room remain unchanged;
+no protected deployment or presenter pack is modified.
+Both complete three-hour lookup controls still fail; actual89-read
+denominators and credential gaps are retained. Fresh consent authority
+remains absent after19 privileged reads and final exact-principal read.
+Bounded collection and authorised scratch/retired zavag8 ARM disposal are
+complete. Zavag9's group is absent at17:51:12UTC; no VM was provisioned
+or deallocated there. These cleanup outcomes do not repair G8 or supply
+a runnable zavag9 demo.
+
 ## Round 2 knowledge fixture handoff
 
 Do not demonstrate a standards answer or claim permission trimming yet.
@@ -542,8 +613,9 @@ Workbooks, select the actual team and the last hour. Inspect hop latency and the
 same operation id's approval/write chain. An accepted join is not an established
 call; native live samples remain absent until the organiser/roster gates pass.
 Never enable content capture for a demo. The72 synthetic decision report and
-blocking release command are in `demo/evaluation/README.md`; G7 currently fails
-spoken dates, not item leakage. Rules do not supply model probabilities or
+blocking release command are in `demo/evaluation/README.md`; historical G7
+dates75%,n8 failed, while the round-two112-case synthetic release passes
+dates48/48 and calendar40/40. Rules do not supply model probabilities or
 comment kinds. Foundry live quality, knowledge and Work IQ remain unrun.
 
 Checked live2026-11-27: select `team-payments` and the recorded trace
@@ -590,7 +662,16 @@ The portal serves every team. The switcher in the sidebar lists only the teams y
 - **Three at once.** `dotnet run --project tools\GateRunner -- --label g9 --teams team-payments,team-b,team-c --api <url> --token <bearer> --out docs\gates\g9 --check-audit` runs three Simulated Room standups together (it registers the extra teams as copies of the first). `--summarise <dir> --only-team <id>` filters the summary by team.
 
 ## Comparing a realtime model or the silence setting (M11 prompt 3B)
-`docs/gates/m11-p3b/bench.ps1` sets the model, the analyser mode, the silence setting and the cast on the deployed API and bridge, then runs the gate harness with three Simulated Room standups at once (one per team) and saves the results. Example: `pwsh docs/gates/m11-p3b/bench.ps1 -Configs rt21-model,rt21-rules`. The valid analyser modes are `Model` (the decision model reads each utterance) and `Rules`. `Demo__CastFile=demo/cast/payments-standup-pauses.yaml` on the bridge plays the cast with mid-sentence pauses (`[pause N]` in a line). Compare only batches run next to each other: the same configuration moved by about 25 % between time windows. `GateRunner` prints the number of times the agent spoke over a person and the transcript pieces per run. If `prepare` returns 500 after many runs, see the Cosmos item limit in `docs/gates/m11-p3b/README.md` and use `POST /api/demo/reset`.
+`docs/gates/m11-p3b/bench.ps1` sets the model, analyser, silence and cast on
+the deployed API/bridge, then runs three Simulated Room standups at once
+and saves the results. Example:
+`pwsh docs/gates/m11-p3b/bench.ps1 -Configs rt21-model,rt21-rules`.
+Valid analyser modes are `Model` and `Rules`.
+`Demo__CastFile=demo/cast/payments-standup-pauses.yaml` plays mid-sentence
+pauses. Compare adjacent batches: the same configuration moved about25%
+between windows. GateRunner records talk-overs and transcript-piece counts.
+Per-item storage now fixes the historical growing-document413 defect;
+use approved atomic re-seed only for an intentional new take.
 
 ## Approving as yourself (M11 prompt 5A)
 
