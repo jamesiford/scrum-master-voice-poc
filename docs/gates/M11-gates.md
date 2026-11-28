@@ -18,7 +18,7 @@ native non-recording and false optimisation remain unchanged.
 | Ten-minute quiet period after Q purge | Recreated same names initially404; two-minute polling continues |
 | Wait for deleted project mapping |60five-second reads still404; candidate deletion predicate not satisfied |
 | Alternate advertised Account frontend A | Lookup200 while Services404; hosted POST200/20.35s, later ImageError without project AcrPull, not a working version |
-| Primed Account frontend C, real SDK | First Active32943ms; create-to-readback60.791s, purge84.251s; second exact-name recreation404 on both frontends. Alias workaround disproven and removed |
+| Primed Account frontend C, real SDK | First Active32943ms; create-to-readback60.791s, purge84.251s; second exact-name recreation404 on both read prechecks. Second SDK create was not attempted; no end-to-end alias repair established |
 | Old name release R | DNS NXDOMAIN followed by a resolving read without recreation; one DNS failure is not stable release |
 | Stable DNS release R | Both hostnames NXDOMAIN twice/two minutes apart, active/deleted ARM404; exact recreated project still404. Release predicate disproven |
 | Current ARM API2026-11-01 E | First Active31820ms/create57.991s, purge80.409s; second lookup fails52/52 five-second reads |
@@ -38,6 +38,10 @@ native non-recording and false optimisation remain unchanged.
 | Endpoint disable and explicit last-version deletion T | Documented disable204/state-disabled200, version-delete200 and live empty-project200; generic agent-delete404 rejected. Same-name recreation still fails52/52 reads |
 | Recover failed current account E without purge | Documented restore201 preserves parent internalId149a6e3c69374c92a7c347df422857b8; same-name recreated child fails52/52 reads, not recovery or full-empty credit |
 | Audit positive controls C | Connections/deployments200 versus Agents404; another900s before owned-only metadata query still yields zero rows, not backend diagnosis or confirmed emission |
+| Direct create after failed lookup H | Primary v1 POST200/23.510s creates version1, new blueprint/default identity; immediate primary version GET404. Completed paired readback: primary26/26 Project-not-found, alternate26/26 Active; no full repair credit |
+| Actual create-first SDK U, Services frontend | First Active32810ms/create57.969s/purge84.967s; second exact-name SDK CreateAgentVersion itself returns404 Project-not-found, without a read precheck |
+| Actual create-first SDK V, Account frontend | First Active31511ms/create51.131s/purge82.249s; second exact-name SDK CreateAgentVersion itself returns404 Project-not-found, without a read precheck |
+| SDK/raw equivalence controls U | Captured SDK POST uses v1 and the same hosted definition/protocols; caller/tenant/audience match explicit CLI. Raw POST on this exact failed incarnation also404/0.482s; no SDK-only defect established |
 
 Actual portal consent403 `Authorization_RequestDenied` at13:48:13UTC and
 dedicated media app write403 at13:52:23UTC are separate authority failures,
@@ -66,6 +70,14 @@ The original A/Q polls encounter401 near credential expiry. One standard
 renewal restores authorised404 reads; proactive UTC-expiry renewal continues
 the original deadlines. The interruption remains evidence, not91/91 invented
 samples. No lifecycle repair is shipped.
+The C alias conclusion is corrected: its second SDK create was gated by a
+failed read precheck, not executed. H now demonstrates accepted primary
+creation and an actual Active version readable through the alternate
+frontend despite primary Project-not-found. This is read/write/frontend
+divergence, not proof that a new project lacks every agent resource.
+Actual create-first same-name SDK controls on U/V both fail at second
+creation. H's accepted write is a different incarnation/time control,
+not evidence that raw REST or an alternate frontend repairs U/V.
 Current retired zavag8 inventory is copied before disposal:26 ARM resources
 at15:12:21UTC, including a storage Event Grid system topic, and media VM
 PowerState/deallocated. The earlier25-resource snapshot stays historical;

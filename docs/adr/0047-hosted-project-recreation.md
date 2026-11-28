@@ -56,14 +56,16 @@ returns404. Actual hosted creation on A succeeds20.35seconds through that
 frontend, but its version fails image authentication without the project
 identity's AcrPull role: metadata creation is not an active deployment.
 
-An independently primed account C disproves changing frontends as a
-lifecycle fix. Its actual SDK version1 becomes Active in32943ms,
+An independently primed account C tests changing frontends. Its actual SDK
+version1 becomes Active in32943ms,
 first minimal create-to-readback60.791seconds, with only project AcrPull
 on the owned existing registry. Supported child/account deletion and purge
 take84.251seconds. Immediate same-name recreation then returns404 through
-both frontends. The experimental endpoint setting and template changes
-are removed before publication; no alternate hostname, fallback or name
-rotation is shipped. This is not two successful minimal or full cycles.
+both frontend read prechecks. Its second SDK create was not executed, so
+this is not an end-to-end failed SDK cycle or a definitive alias disproof.
+The experimental endpoint setting and template changes are removed before
+publication; no alternate hostname, fallback or name rotation is shipped.
+This is not two successful minimal or full cycles.
 
 The ten-minute post-purge quiet variant also initially returns404.
 The deleted-name experiment encounters actual DNS NXDOMAIN, then a
@@ -129,6 +131,26 @@ namespace-reset operation. Final source builds pass again, solution
 36.921seconds/zero warnings/errors, with18/21 focused checks. Exact server-side
 principal/Global-Administrator filtering returns zero assignments/no next
 page at15:39:23UTC; the original privileged read window continues.
+
+Further H evidence changes the interpretation: despite failed primary
+lookup, a first direct v1 POST creates version1 in23.510seconds with a new
+blueprint/default identity. Immediate primary version read returns
+Project-not-found, while the alternate version read returns200/Active.
+This demonstrates read/write/frontend divergence and corrects the earlier
+read-precheck proxy. Fresh actual SDK create-first controls on both
+frontends now test the complete same-name minimal lifecycle. Their outcomes
+are negative: U first Active32810ms/create57.969seconds/purge84.967seconds,
+V first Active31511ms/create-to-Active51.131seconds/purge82.249seconds; both second actual
+SDK CreateAgentVersion calls return404 Project-not-found, without a list
+precheck. H's completed paired readback has26/26 primary404 and26/26 alternate
+Active responses. It is a different incarnation/time control, not a raw REST
+repair: U's first direct raw POST on its exact SDK-failed incarnation also
+returns404 in0.482seconds. Local pre-transport capture confirms SDK v1 and
+the same hosted definition/protocols; credential claim metadata confirms the
+same tenant, caller and AI audience as explicit CLI. No SDK-only defect or
+safe lifecycle fix is established. No repair is shipped or full-cycle credit
+assigned. Recorded identities are retained; no CLI token is used
+against Agent Identity management APIs, which current Learn rejects.
 
 The [sanitised machine evidence](../gates/g8-proof-4-evidence.json)
 retains each request, outcome, duration and observed identity change.

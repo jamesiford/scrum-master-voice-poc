@@ -30,8 +30,9 @@ azd exec -e zavag9 -- pwsh -NoProfile -File infra\hooks\media-host.ps1 -ConsentO
 Both full empty up/verify cycles remain unrun while the minimal lifecycle
 investigation and bounded privilege reads continue. Immediate recreation
 and a ten-minute quiet period initially return404. An account-advertised
-alternate frontend initially works, but its own repeated same-name cycle
-also fails: **do not change hostname or add an endpoint fallback**.
+alternate frontend initially works, but its repeated same-name read
+prechecks fail before a second SDK create: **do not change hostname or add
+an endpoint fallback without complete lifecycle and runtime proof**.
 That experimental setting is not in the templates or fresh inputs.
 The actual minimal SDK first cycle is Active in32943ms, create-to-readback
 60.791seconds; its purge84.251seconds does not repair the second cycle.
@@ -77,6 +78,17 @@ Exact server-filtered principal/Global-Administrator read at15:39:23UTC
 returns zero assignments/no next page; the original three-hour read window
 continues. Final source builds pass again, solution36.921seconds with zero
 warnings/errors and18/21 focused hook checks; no full suites are run.
+The earlier alias conclusion is corrected: second SDK creation was not
+attempted after the failed read precheck. A first direct H v1 POST now
+creates version1 in23.510seconds; primary version read remains404 while
+alternate read returns200/Active,26/26 paired samples for each frontend.
+Actual create-first SDK controls now fail at second CreateAgentVersion on
+both frontends: U first create57.969seconds/purge84.967seconds and V first
+create51.131seconds/purge82.249seconds. No list precheck prevented either
+second creation. SDK v1, hosted definition/protocols and caller metadata
+match raw REST; a direct raw U POST also404 on the exact failed incarnation.
+H's accepted write is not a REST repair. No endpoint or lifecycle fix is
+shipped; two full identical-input cycles remain0/2.
 
 The cleanup hook now requires the exact requested-agent absence response;
 workspace/project/subdomain404s refuse teardown. Eighteen targeted checks
