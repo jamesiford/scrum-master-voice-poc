@@ -13,14 +13,15 @@ Current G8 investigation is zavag9/westus3, failed0/2 with no safe repair.
 Retired zavag8's26-resource group is disposed; all older retained-resource/
 eastus2/teardown instructions below are historical, not executable actions.
 
-The operator authorises **one scoped start** of existing
-vm-media-3fsyvjqqjw5go for this final verification. Read/record power state
-before/after, verify trusted native readiness, run the mandatory script,
-then deallocate it at the end. API/bridge stay running. No governance
-change, new SKU or second allocation is inferred. Existing compute is
-estimatedUSD0.35-0.38/hour while allocated; new fixed resourcesUSD0/hour.
-Native availability after deallocation is intentionally offline, not a
-live Teams acceptance pass or a failure of the default ACS path.
+The operator's **one scoped start** of vm-media-3fsyvjqqjw5go is complete:
+initially Deallocated, start18:42:44UTC, Running18:44:00UTC, mandatory
+native readiness passed, and Deallocated19:28:30UTC. Allocation2745.973s
+at estimatedUSD0.35-0.38/hour costsUSD0.2670-0.2899 compute; retained
+disk/IP remainsUSD0.01815/hour. New fixed resourcesUSD0/hour.
+API/bridge stay ready/HTTP200. Native is intentionally offline, not a
+live Teams acceptance pass or a default ACS failure. This start authority
+is spent: obtain fresh scoped authority before another native rehearsal
+or mandatory verification needing the VM. No governance/SKU change.
 
 ```powershell
 azd exec -e zavaw3 -- pwsh -NoProfile -File infra\hooks\deploy-service.ps1 -Service api -BuildOnly
@@ -41,7 +42,33 @@ Completed zavaw3 consent/catalogue/admin sign-in is not a human gate.
 Remaining exact organiser/persona/source/billing/Exchange/CI actions below
 still apply; missing real users cannot be replaced by administrator tokens.
 
-## G8 fourth attempt: zavag9 only (ADR0047)
+Final source6dd005b: API/portal revision103 and bridge11, digest-pinned,
+ready/HTTP200, full identity/configuration/scale and secret fingerprints
+unchanged. Actual AcrPull/four scoped Cosmos roles preserved. Aggregate
+1196 checks/builds/lints/types/format pass. Mandatory8/8 followed one
+unchanged retry of external Socket10054 (first5/8/no completed run).
+Direct3971/5036ms,n7/questions4331/5036ms,n5, zero talk-overs; inherited
+3472/5194ms,n12/questions3537/5194ms,n9 remains, not causal parity.
+Real approver-authored item1 revision84/audit passes,n1.
+Reviewed/approved atomic operation `9cbda2bd-55c3-43e1-ab8e-c0d899ce623d`
+is Completed:29 exact field sets restored, Payments0sessions/0followups/
+0cards, three active cast members,2 verified approval records and45
+prior comments retained. Same-id replay changes no29 revisions/records.
+After reset, do not rerun the mutating verification before filming.
+
+**FILM-CLOSE-UX, Scout:** check default ACS final Closed/leave delivery
+against Edition B before filming. Two scripted waits timed out although
+the server saved Ended/full recap; one diagnostic stream has no final frame.
+The E2E fixture now matches GateRunner's saved-lifecycle read with the same
+eight-minute bound and assertions. This does not fix the client delivery
+defect or permit accepting a worse M10 experience. Retain server status,
+final client frames and any failure in the live acceptance evidence.
+
+## Historical separate G8 fourth attempt: zavag9 only (ADR0047)
+
+This section records PR25's separate investigation. Its g9 lifecycle
+changes are not in this final branch; commands here are historical
+reproduction records, not authorised execution in r2-reconcile.
 
 The current proof target is fresh `zavag9`/westus3, exact resource group
 `rg-zava-scrum-zavag9` in subscription

@@ -10,7 +10,7 @@ their measurements. Final aggregate/deployment proof is recorded in
 | --- | --- | --- |
 | G1 | failed | Interleaved candidate Model2959/4458ms,n71; questions2973/4609ms,n54, M10 questiontail+12.94%. Rules3211/4357ms,n71/questions3347/4537ms,n53 fail guides;1second unmet. Candidatefalse; later default points and all historical failures retained |
 | G2 | not_run | Native attribution/guest acoustic acceptance n0; roster-first tests are not real voices. Portal author subset measured separately inG3 |
-| G3 | measured | Actual authenticated approver/write/audit n1 per verification, most recent inheritedrevision83. Teams/Copilot card/user acceptance n0 |
+| G3 | measured | Final actual authenticated approver/write/audit n1, item1 revision84; mandatory verify8/8 after one external transport retry. Teams/Copilot card/user acceptance n0 |
 | G4 | failed | Final strict native OCR52/53 each1080/480; compact20px below24px; copiedTCP first/change/reconnect max153.51/113.80/147.02ms,n10each is not SDK/Teams delivery. Actual guest/mobile/encoder/recovery n0. Guarded retro30/30 separate from retained29/30 |
 | G5 | not_run | Actual Copilot five-skill positive/negative/streaming turns n0; package/catalogue and local tests are prerequisites only |
 | G6 | not_run | Native unattended stored-link joins0/10; HTTPS/renderer readiness is not joining or organiser RSC |
@@ -26,6 +26,17 @@ The portal has two configured tests. This checkpoint uses m11-p13-iq
 runtime plus documentary PR25 evidence; its separate g9 hook changes
 are not promoted here. All previous full-suite counts/images below are
 historical, not this final deployment's proof.
+
+Final aggregate1196 unique checks passes:1100 .NET,13 bridge unit,
+2 portal,16 knowledge-tool,53 pure hooks/parsers and12 E2E.
+Retrospective6/6 first; two standup visual-close cancellations are retained,
+then corrected fixture6/6 (same eight-minute bound and all assertions).
+Final UI Closed/leave delivery is not fixed: FILM-CLOSE-UX stays open.
+Final verification's first5/8 failed on external Socket10054, with no
+completed run; one unchanged retry8/8. Latest default Direct3971/5036ms,
+n7/questions4331/5036ms,n5, zero talk-overs; inherited3472/5194ms,n12/
+questions3537/5194ms,n9 remains. Worse medians and unequal single cohorts
+prove neither parity nor causality; G1 remains failed.
 
 ## G8 fourth investigation: zavag9/westus3 (ADR0047)
 

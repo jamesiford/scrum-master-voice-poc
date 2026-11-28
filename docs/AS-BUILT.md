@@ -30,6 +30,36 @@ mutation is authorised here. Final checkpoint evidence belongs to
 `gates/r2-reconcile-M11.json`; historical images/counts below are not the
 final deployment. The portal now has two configured participant-name tests.
 
+The first scripted standup and one unchanged retry saved Ended/full recap,
+but each timed out waiting for the final Closed UI; the one captured
+websocket stream has no Closed/leave frame. The E2E fixture now uses the
+same authoritative saved lifecycle as GateRunner, without changing its
+bound or assertions. Missing final UI delivery remains a product defect,
+not a fixed regression or accepted M10 experience trade-off.
+
+Final runtime source `6dd005b` is deployed only to zavaw3: API/portal
+revision103 and bridge11 are digest-pinned, ready and HTTP200, with
+identities/configuration/scale and real secret fingerprints preserved.
+All1196 unique configured checks pass, including1100 .NET and12 E2E;
+builds/lints/typechecks/format pass with zero .NET warnings/errors.
+Mandatory verification passes8/8 after one unchanged retry of a recorded
+external Socket10054 failure (first5/8, no completed run).
+Actual approver-authored ADO item1 revision84 and its audit chain pass,n1.
+Latest Direct3971/5036ms,n7; questions4331/5036ms,n5; zero talk-overs.
+Inherited3472/5194ms,n12/questions3537/5194ms,n9 remains: worse medians
+and unequal single cohorts justify no causal or promotion claim.
+
+Approved operation `9cbda2bd-55c3-43e1-ab8e-c0d899ce623d` is durably
+Completed:29 existing seed items match every approved field, Payments has
+zero sessions/follow-ups/cards and three active cast members. Both verified
+approval records and45 prior item1 comments remain. Same-operation replay
+changes neither29 ADO revisions nor approval records. ADO recovery and
+atomic app publication are separate, not distributed ACID.
+The single authorised native allocation ended Deallocated19:28:30UTC,
+2745.973s/estimatedUSD0.2670-0.2899 compute; disk/IPUSD0.01815/hour
+persists. API/bridge remain HTTP200. Native is intentionally offline;
+fresh scoped allocation authority is required for live native acceptance.
+
 ## G8 fourth investigation (ADR0047)
 
 Attempt2 reproduces the namespace failure with a genuine prompt agent and
@@ -46,8 +76,10 @@ but changing one alias is not a measured recovery. All four owned new
 groups/five scoped deleted-account names are absent. No supported Basic
 namespace reset or internal implementation cause is established.
 
-Current lifecycle/native guards target only fresh zavag9/westus3 and its
-exact group/subscription. Protected deployments are untouched. Hosted
+In the separate PR25 investigation, lifecycle/native guards target only
+fresh zavag9/westus3 and its exact group/subscription. Those hook changes
+are not included in this final branch (ADR0048). Protected deployments
+are untouched. Hosted
 cleanup accepts only absence of the requested agent, not a project,
 workspace, subdomain or unrelated-agent404. Eighteen focused checks and
 all three source builds pass; no Application/Domain/API or default change.

@@ -4,7 +4,7 @@
 >
 > **Companions:** *Zava AI Scrum Master Agent - Solution Architecture* (the why and the options) and *Zava AI Scrum Master Agent - Production Specification* (how the real system is built and run).
 >
-> **Owner:** James Ford (Microsoft). **Version 0.7 (M11 implementation and measured acceptance)**, November 27, 2026. **The code wins** where this document and the code disagree. `AS-BUILT.md` describes implementation; `gates/M11-gates.md` distinguishes measured acceptance from open work; `DOC-DRIFT.md` records corrections. Decision records are indexed in `adr/README.md`.
+> **Owner:** James Ford (Microsoft). **Version 0.7 (M11 implementation and measured acceptance)**, November 28, 2026. **The code wins** where this document and the code disagree. `AS-BUILT.md` describes implementation; `gates/M11-gates.md` distinguishes measured acceptance from open work; `DOC-DRIFT.md` records corrections. Decision records are indexed in `adr/README.md`.
 
 ### M11 acceptance boundary
 
@@ -18,6 +18,10 @@ CI/IQ acceptance remains n0. G1/G4/G8 stay failed, G3 measured and G9
 historically measured3sessions/36turns/3audit chains, not the full matrix.
 Native/Copilot/G10/G11 live acceptance is not_run,n0.
 Completed zavaw3 IQ consent/catalogue/admin-sign-in is not reopened.
+Two scripted visual-close waits timed out despite saved Ended/full recap;
+the fixture now matches GateRunner's authoritative lifecycle. Final UI
+delivery remains a defect requiring the Edition B live UX check, not a
+repaired or acceptable regression.
 
 Latest separate G8 investigation is zavag9/westus3,0/2 full cycles.
 Earlier zavag8/westus3 proof1/2 is historical; its26-resource footprint
@@ -28,6 +32,15 @@ based on the required m11-p13-iq branch. Do not execute historical
 teardown commands or broaden scope. Final checkpoint measurements are
 `gates/r2-reconcile-M11.json`. No new feature, use case (6.1.4) or endpoint
 (14) is introduced.
+
+Final checkpoint1196 unique checks and all builds/lints/types/format pass;
+runtime6dd005b API/portal103 and bridge11 are digest-pinned and ready.
+Mandatory8/8 after one retained external transport retry, actual G3
+revision84,n1. Latest Direct3971/5036ms,n7/questions4331/5036ms,n5
+does not close G1. Approved atomic operation9cbda2bd is Completed:
+29 existing items restored, Payments0sessions/0followups/0cards/3cast,
+approval history/comments and no-op replay verified. The single native
+allocation is Deallocated; new native acceptance needs fresh authority.
 
 **G8 continuation evidence:** a prompt-only namespace with a genuinely
 deployed model reproduces the immediate second-incarnation404 without
@@ -102,7 +115,8 @@ zavag8/westus3 and deleted the former eastus2 resources/apps. Earlier
 target/support instructions below are historical only, not current
 prerequisites. Two FULL empty up/verify cycles with an intervening guarded
 purge are required; then retain resources and deallocate only its media VM.
-Exact lifecycle guards admit only the fresh target. No API/use-case,
+PR25's separate lifecycle guards admit only that fresh target; they are
+not included in this final branch (ADR0048). No API/use-case,
 Domain invariant or default-adapter change.
 
 ADR0039 makes unused standalone realtime deployments optional through

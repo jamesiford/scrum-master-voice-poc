@@ -34,6 +34,15 @@ approved author/audit and final approved atomic re-seed. The operator
 permits one exact native VM start for verification, then deallocation;
 API/bridge remain running. No new resource or consent.
 
+The first standup E2E and one unchanged diagnostic retry cancelled six
+assertions after the same480,000ms visual-close wait. Both real sessions
+had already saved Ended and spoken their recap; the diagnostic stream
+received no final Closed/leave frame. The existing GateRunner already
+checks the saved lifecycle for this older failure. Align the E2E fixture
+with that authoritative read, preserving its eight-minute bound and all
+six behavioural assertions. This fixes the fixture timeout, not the
+unresolved final UI-frame delivery defect or any live-acceptance gate.
+
 ## Consequences and evidence
 
 `gates/r2-reconcile-M11.json` contains actual aggregate counts, deployed
@@ -42,6 +51,16 @@ state. These are checkpoint evidence, not native/Copilot/IQ acceptance.
 Scout still owns joins, attribution, barge-in, board, Copilot and real-person
 isolation with the DEPLOY.md organiser/persona fixtures. Completed consent/
 catalogue/admin-sign-in is not reopened. No Presenter Pack change.
+
+Aggregate1196 unique checks passes. Mandatory first5/8 fails external
+Socket10054, no completed run; one unchanged retry8/8 with actual
+approver revision84/audit,n1. Latest Direct3971/5036ms,n7/questions
+4331/5036ms,n5 is not causal performance or parity proof. Approved
+29-item reset9cbda2bd is durably Completed; Payments0/0/0 and3cast,
+2 records/45 prior comments retained, no-op replay unchanged.
+Native's one allocation ends Deallocated19:28:30UTC after2745.973s,
+estimatedUSD0.2670-0.2899 compute; persistentdisk/IPUSD0.01815/hour.
+API/bridge remain ready/HTTP200; no new resource, role or policy change.
 
 Current Learn confirms image/env changes create a revision and managed
 identity pulls need AcrPull plus registry ARM-token access:

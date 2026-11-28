@@ -11,6 +11,18 @@ approved re-seed operation and retain its id before preparing any take.
 The current checkpoint/result is `gates/r2-reconcile-M11.json`; historical
 operation67ad9b4c and images below are not the new final state.
 
+The final completed operation is
+`9cbda2bd-55c3-43e1-ab8e-c0d899ce623d`:29 existing items restored,
+Payments sessions/follow-ups/cards0/0/0 and three active cast members.
+Its no-op replay preserves all29 ADO revisions and approval records;
+45 prior item1 comments remain. Runtime source6dd005b is ready on API/
+portal103 and bridge11; mandatory verify8/8, actual approver revision84.
+Do not rerun verification after this clean reset before a take, because
+it deliberately creates a standup and writes an approved comment.
+Native VM is Deallocated after the single final verification allocation;
+API/bridge remain ready/HTTP200. Obtain new scoped allocation authority
+before any native rehearsal. Do not spend the previous authority twice.
+
 Scout must still run the real-person acceptance: ten native unattended
 joins; distinct roster/guest attribution and overlaps; audible barge-in
 including protected opening/recap; automatic board visibility for every
@@ -23,6 +35,14 @@ G1/G4/G8 remain failed; synthetic date48/48 and guarded retro30/30
 do not close human acceptance. Obtain the exact authorised source/persona/
 billing fixtures before IQ consumers; consent/catalogue is already complete.
 Do not edit the OneDrive Presenter Pack or manufacture persona evidence.
+
+**FILM-CLOSE-UX, Scout:** verify the default ACS room's final Closed/leave
+experience against Edition B before capture. Two scripted visual-close
+waits timed out despite saved Ended/full recap; one diagnostic stream lacks
+the final Closed/leave frame. The corrected E2E fixture follows GateRunner's
+saved lifecycle, not proof that this UI defect is repaired. Check the portal
+session/audit to distinguish saved completion from missing client delivery;
+do not present a visibly worse close as an accepted trade-off.
 
 ## G8 fourth investigation
 
