@@ -1,5 +1,32 @@
 # Demo runbook
 
+## G8 fourth investigation
+
+Attempt2's prompt-only reproduction and different-resource-group control
+still fail after account recreation. They do not supply a runnable zavag9
+demo or justify changing names/endpoints between takes. No presenter
+action, protected deployment or default adapter changes.
+The fresh unequal-name positive control works, but both reused-alias
+controls fail. Scratch cleanup is complete; the safe repair and full proof
+remain incomplete. Do not present this causal evidence as a G8 pass.
+
+Fresh zavag9 is not yet a proven demo deployment: full empty cycles0/2.
+Do not substitute alternate Foundry hostnames, rotate names, bypass
+project404 cleanup or ask the presenter to wait manually. Actual
+create-first SDK controls fail at second creation on both frontends.
+An accepted H write with alternate Active/primary404 readback is not
+two repeatable full cycles or a demonstrated endpoint repair.
+DEPLOY.md/ADR0047 record bounded diagnosis and the exact fresh consent
+authority. Existing Direct/Acs/Share and Simulated Room remain unchanged;
+no protected deployment or presenter pack is modified.
+Both complete three-hour lookup controls still fail; actual89-read
+denominators and credential gaps are retained. Fresh consent authority
+remains absent after19 privileged reads and final exact-principal read.
+Bounded collection and authorised scratch/retired zavag8 ARM disposal are
+complete. Zavag9's group is absent at17:51:12UTC; no VM was provisioned
+or deallocated there. These cleanup outcomes do not repair G8 or supply
+a runnable zavag9 demo.
+
 ## Round 2 knowledge fixture handoff
 
 Do not demonstrate a standards answer or claim permission trimming yet.

@@ -1,5 +1,49 @@
 # Zava Scrum Master voice PoC: as built
 
+## G8 fourth investigation (ADR0047)
+
+Attempt2 reproduces the namespace failure with a genuine prompt agent and
+deployed capacity1 model, without hosted runtime or inference. Fresh
+creation/read200 in35.382s becomes creation/read404 after exact purge89.229s;
+changing the resource group/full ARM ID also gives immediate creation/read404.
+This rules out hosted execution as a necessary trigger, not a particular
+backend cache implementation. No safe repair or shipped-path change is
+established; full zavag9 cycles remain0/2. New iterations are in
+`gates/g8-proof-4-attempt2-evidence.json`.
+Both cross-name controls fail; a fresh account/fresh unequal-subdomain
+positive control succeeds in31.561s. Unequal names are therefore valid,
+but changing one alias is not a measured recovery. All four owned new
+groups/five scoped deleted-account names are absent. No supported Basic
+namespace reset or internal implementation cause is established.
+
+Current lifecycle/native guards target only fresh zavag9/westus3 and its
+exact group/subscription. Protected deployments are untouched. Hosted
+cleanup accepts only absence of the requested agent, not a project,
+workspace, subdomain or unrelated-agent404. Eighteen focused checks and
+all three source builds pass; no Application/Domain/API or default change.
+
+The exact account/project recreation fails while changed-name controls
+work. C's second SDK create was never attempted after its failed read
+precheck; actual create-first U/V controls now fail at second SDK creation
+on both frontends. First create-to-Active57.969/51.131seconds and
+purge84.967/82.249seconds are not full G8 credit. H instead has26/26
+primary404 versus26/26 alternate Active reads after an accepted raw POST;
+raw U creation and a new agent-name control still404. No endpoint
+fallback or SDK-only repair is established or shipped. Full zavag9 cycles remain0/2
+pending measured repair and fresh portal/media privileged consent.
+Keep Direct/Acs/Share, Simulated Room, native non-recording and all
+historical failed/not_run gates; see `gates/M11-gates.md`.
+Both original three-hour lookup windows complete89 actual v1 reads each:
+88 Project-not-found and one expired-token401, with renewal gaps retained.
+Post-window primary creation still404 for both. Original19 privileged reads
+and a final exact-principal check do not establish active GA/PRA authority.
+The bounded investigation and authorised ARM disposal are complete, not G8.
+Scratch30resources/all14 recorded active/deleted Foundry names are absent
+after1140.563seconds; retired zavag8's26resources/one Foundry name are
+absent after1564.758seconds. Zavag9 is not provisioned: its group404 at
+17:51:12UTC means no media VM exists to deallocate. Related directory
+objects and soft-deleted Key Vaults are not asserted absent.
+
 ## Round 2 knowledge (ADR0046)
 
 `tools/KnowledgeProbe` supplies device-code persona sign-in for the portal

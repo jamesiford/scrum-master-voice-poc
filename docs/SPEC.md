@@ -8,6 +8,41 @@
 
 ### M11 acceptance boundary
 
+**G8 continuation evidence:** a prompt-only namespace with a genuinely
+deployed model reproduces the immediate second-incarnation404 without
+hosted execution. Changing only the resource group/full ARM ID does not
+repair it. This is causal discrimination, not full-cycle credit, a new
+adapter or an implementation diagnosis. Required full cycles remain0/2;
+see ADR0047 and `gates/g8-proof-4-attempt2-evidence.json`.
+The two cross-name controls fail and their fresh unequal-name positive
+control succeeds31.561s; no specific cache/key or Basic reset is proved.
+The bounded investigation finishes without a shipped repair or full-cycle
+credit, and all four new owned scratch groups are disposed.
+
+**Current fourth G8 investigation (ADR0047):** fresh zavag9/westus3 only,
+never protected zavaw3/mcm or eastus2. Two successful FULL empty up/verify
+cycles with intervening purge remain required; current newcycles0/2.
+Same-name project404 persists despite new ARM internal IDs and working
+changed-name controls. Actual create-first SDK second cycles fail on both
+frontends; the earlier C read-precheck failure was not a second SDK create.
+H's accepted write and paired frontend divergence are not a lifecycle fix,
+and no alternate hostname is shipped. Only exact-agent absence can satisfy
+the cleanup hook; project/workspace/subdomain404s fail closed.
+No catalogue use case (6.1.4), API (14), Domain rule or adapter default
+changes. Earlier zavag8/eastus2 scopes below are historical evidence.
+The U/V minimal first create-to-Active57.969/51.131seconds and
+purge84.967/82.249seconds are not full-cycle credit. Original privilege
+reads complete19/19 without Global Administrator observed; final exact
+principal read has neither GA nor PRA. Both original three-hour project
+windows complete89 v1 samples each:88 project404/one expired-token401,
+gaps retained, and first primary creation after each window still404.
+The bounded investigation is complete without a proven repair. Authorised
+scratch30-resource and retired zavag8 26-resource disposal complete in
+1140.563/1564.758seconds, including active/deleted Foundry-name absence.
+The zavag9 group404 at17:51:12UTC confirms no provisioned media VM;
+disposal earns no full-cycle credit and does not prove directory/Key Vault
+soft-delete absence.
+
 **Round 2 native board (ADR0045):** G4 is automatic screen-share reception
 for all participants/guests, intuitive legibility, the same browser content,
 and first/change delivery<=2seconds, not raster identity. Native standup
