@@ -71,6 +71,12 @@ The current retired zavag8 inventory is copied to the credential-free ledger:
 with its media VM deallocated. The older25-resource inventory below remains
 historical; the current registry/workspace are retained only until their
 dependent experiments complete.
+Successful Connections/deployments versus failed Agents controls followed
+by900seconds and another owned-only Audit query still yield zero rows.
+Exact server-filtered principal/Global-Administrator read at15:39:23UTC
+returns zero assignments/no next page; the original three-hour read window
+continues. Final source builds pass again, solution36.921seconds with zero
+warnings/errors and18/21 focused hook checks; no full suites are run.
 
 The cleanup hook now requires the exact requested-agent absence response;
 workspace/project/subdomain404s refuse teardown. Eighteen targeted checks

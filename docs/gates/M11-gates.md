@@ -37,6 +37,7 @@ native non-recording and false optimisation remain unchanged.
 | Authoritative subdomain release H | Current2024-10-01 predicate true twice/two minutes apart after active/deleted absence,121.715s; third incarnation fails52/52 lookup reads. Domain reservation release is not Agents namespace recovery |
 | Endpoint disable and explicit last-version deletion T | Documented disable204/state-disabled200, version-delete200 and live empty-project200; generic agent-delete404 rejected. Same-name recreation still fails52/52 reads |
 | Recover failed current account E without purge | Documented restore201 preserves parent internalId149a6e3c69374c92a7c347df422857b8; same-name recreated child fails52/52 reads, not recovery or full-empty credit |
+| Audit positive controls C | Connections/deployments200 versus Agents404; another900s before owned-only metadata query still yields zero rows, not backend diagnosis or confirmed emission |
 
 Actual portal consent403 `Authorization_RequestDenied` at13:48:13UTC and
 dedicated media app write403 at13:52:23UTC are separate authority failures,
@@ -59,7 +60,8 @@ Current scoped AppLens reports Foundry unsupported, not a diagnosis.
 Audit-only collection uses an existing retired owned workspace; six failed
 Agents reads and the final query's zero rows provide no cause or confirmed
 Agents Audit emission. No request content capture or new workspace.
-DefinitionUSD0/hour fixed, ingestion variable.
+DefinitionUSD0/hour fixed, ingestion variable. A second metadata-only query
+after successful service controls and900s also returns zero rows.
 The original A/Q polls encounter401 near credential expiry. One standard
 renewal restores authorised404 reads; proactive UTC-expiry renewal continues
 the original deadlines. The interruption remains evidence, not91/91 invented
@@ -69,6 +71,12 @@ at15:12:21UTC, including a storage Event Grid system topic, and media VM
 PowerState/deallocated. The earlier25-resource snapshot stays historical;
 no new topic was provisioned by this investigation. Its registry/workspace
 remain until dependent experiments finish.
+Final source builds pass again: solution36.921s wall time, zero warnings/errors,
+actual portal/bridge production builds and18/21 focused checks pass. Printed
+negative fixture FAIL lines are expected cases, not live SKU/quota failures.
+An additional server-filtered exact-principal/Global-Administrator read
+returns zero assignments/no next page at15:39:23UTC; original ten-minute
+reads still continue to their three-hour bound.
 
 | Gate | Current fourth-attempt verdict; other measurements retained |
 | --- | --- |

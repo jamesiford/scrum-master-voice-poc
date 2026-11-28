@@ -120,6 +120,15 @@ Documented account recovery201 without purge preserves failed E's current
 parent internalId149a6e3c69374c92a7c347df422857b8; its same-name recreated child
 also fails52/52. Neither operation repairs the namespace or earns full
 empty credit. No failed diagnostic is added to the templates or hooks.
+Successful Connections/deployments controls followed by900seconds and
+another metadata-only Audit query still return zero rows. Public Q&A reports
+related project-local Agent Service failures, but is not a reproduction or
+an authoritative repair for this lifecycle. Current documented capability
+settings redirect to environment setup; they do not document a Basic-mode
+namespace-reset operation. Final source builds pass again, solution
+36.921seconds/zero warnings/errors, with18/21 focused checks. Exact server-side
+principal/Global-Administrator filtering returns zero assignments/no next
+page at15:39:23UTC; the original privileged read window continues.
 
 The [sanitised machine evidence](../gates/g8-proof-4-evidence.json)
 retains each request, outcome, duration and observed identity change.
