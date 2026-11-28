@@ -15,7 +15,7 @@ native non-recording and false optimisation remain unchanged.
 | Exact recreated A/account/project | Original three-hour window10801.987s completes:89 v1 samples,88 Project-not-found/one expired-token401; credential gap retained, no recovery. Compatibility lookup also404 |
 | Changed project only under recreated A | Original account, changed project lookup200 |
 | New account B, original project name | Lookup200; rules out a globally unique project-name explanation |
-| Ten-minute quiet period after Q purge | Recreated same names initially404; two-minute polling continues |
+| Ten-minute quiet period after Q purge | Original three-hour window10801.147s completes:89 v1 samples,88 Project-not-found/one expired-token401; credential gap retained, no recovery |
 | Wait for deleted project mapping |60five-second reads still404; candidate deletion predicate not satisfied |
 | Alternate advertised Account frontend A | Lookup200 while Services404; hosted POST200/20.35s, later ImageError without project AcrPull, not a working version |
 | Primed Account frontend C, real SDK | First Active32943ms; create-to-readback60.791s, purge84.251s; second exact-name recreation404 on both read prechecks. Second SDK create was not attempted; no end-to-end alias repair established |
@@ -44,13 +44,14 @@ native non-recording and false optimisation remain unchanged.
 | SDK/raw equivalence controls U | Captured SDK POST uses v1 and the same hosted definition/protocols; caller/tenant/audience match explicit CLI. Raw POST on this exact failed incarnation also404/0.482s; no SDK-only defect established |
 | Changed agent name under failed U | New owned agent-name POST still404/0.699s with same account/project; failure is not confined to the old agent name |
 | Exact C directory audit targets | Seven owned targets/36entries: three agent-associated principals/two applications record successful hard-delete before parent purge; old project/account managed principals record removal. Complete current directory absence is not assumed |
-| First primary create A after original window | Still404 after the complete three-hour read window; accepted H creation is not a general aged-create repair |
+| First primary create A/Q after original windows | Both still404 after complete three-hour read windows,0.449/0.477s; accepted H creation is not a general aged-create repair |
 
 Actual portal consent403 `Authorization_RequestDenied` at13:48:13UTC and
 dedicated media app write403 at13:52:23UTC are separate authority failures,
 not the provider defect. Original privileged reads complete19/19 successfully
-over10831.262seconds, with no Global Administrator observed; the final exact
-principal GA/PRA check follows the remaining lookup controls. Exact
+over10831.262seconds, with no Global Administrator observed; final exact
+principal read17:04:37UTC returns four roles/no next page, neither GA nor PRA.
+Exact
 action/requests are in DEPLOY.md. Eighteen focused cleanup
 checks and21greenfield checks pass; all three builds pass, solution
 zero warnings/errors. No full suites or new latency probes are run.

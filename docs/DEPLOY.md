@@ -19,8 +19,8 @@ Actual portal consent returned403 `Authorization_RequestDenied` at
 the operation.` The app registration itself exists; rerun the idempotent
 hook, do not create a replacement app or broaden the Azure CLI scopes.
 The original ten-minute privileged window completes19/19 successful reads
-over10831.262seconds, without observing Global Administrator. The final
-exact-principal GA/PRA check follows the remaining lookup controls; no
+over10831.262seconds, without observing Global Administrator. Final
+exact-principal read17:04:37UTC has four roles/no next page, neither GA nor PRA; no
 consent writes are repeated while authority is absent. Completed zavaw3
 consents/catalogue/admin-sign-in gates are not reopened.
 
@@ -29,8 +29,9 @@ azd exec -e zavag9 -- pwsh -NoProfile -File infra\hooks\entra-portal-app.ps1
 azd exec -e zavag9 -- pwsh -NoProfile -File infra\hooks\media-host.ps1 -ConsentOnly
 ```
 
-Both full empty up/verify cycles remain unrun while the minimal lifecycle
-investigation and bounded privilege reads continue. Immediate recreation
+Both full empty up/verify cycles remain unrun after the bounded minimal
+lifecycle investigation and privilege reads fail to establish a repair or
+active consent authority. Immediate recreation
 and a ten-minute quiet period initially return404. An account-advertised
 alternate frontend initially works, but its repeated same-name read
 prechecks fail before a second SDK create: **do not change hostname or add
@@ -99,8 +100,10 @@ This is not complete current related-object absence. Do not add directory
 management grants or Standard/BYO storage as an unverified Basic repair.
 A's original three-hour window completes10801.987seconds with89 actual
 v1 reads:88 Project-not-found and one expired-token401, gap retained.
-First primary creation after that complete window also404. Q continues
-to its original deadline; do not replace missing samples with91/91 claims.
+Q also completes its original10801.147second window,89 actual reads:
+88 Project-not-found/one expired-token401. First primary creations after
+both complete windows still404,0.449/0.477seconds. Do not replace the
+recorded gaps or actual denominators with91/91 claims.
 
 The cleanup hook now requires the exact requested-agent absence response;
 workspace/project/subdomain404s refuse teardown. Eighteen targeted checks

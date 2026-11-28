@@ -11,6 +11,9 @@ two repeatable full cycles or a demonstrated endpoint repair.
 DEPLOY.md/ADR0047 record bounded diagnosis and the exact fresh consent
 authority. Existing Direct/Acs/Share and Simulated Room remain unchanged;
 no protected deployment or presenter pack is modified.
+Both complete three-hour lookup controls still fail; actual89-read
+denominators and credential gaps are retained. Fresh consent authority
+remains absent after19 privileged reads and final exact-principal read.
 
 ## Round 2 knowledge fixture handoff
 

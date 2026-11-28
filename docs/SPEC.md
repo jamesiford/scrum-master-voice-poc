@@ -21,8 +21,10 @@ No catalogue use case (6.1.4), API (14), Domain rule or adapter default
 changes. Earlier zavag8/eastus2 scopes below are historical evidence.
 The U/V minimal first create-to-Active57.969/51.131seconds and
 purge84.967/82.249seconds are not full-cycle credit. Original privilege
-reads complete19/19 without Global Administrator observed; the original
-project polls and final exact-principal authority check remain in progress.
+reads complete19/19 without Global Administrator observed; final exact
+principal read has neither GA nor PRA. Both original three-hour project
+windows complete89 v1 samples each:88 project404/one expired-token401,
+gaps retained, and first primary creation after each window still404.
 
 **Round 2 native board (ADR0045):** G4 is automatic screen-share reception
 for all participants/guests, intuitive legibility, the same browser content,

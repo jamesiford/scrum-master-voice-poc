@@ -177,8 +177,12 @@ A's original deadline completes at16:54:27.544UTC after10801.987seconds:
 89 actual v1 samples,88 Project-not-found and one expired-token401.
 The renewal gap remains explicit; no91/91 denominator is invented.
 Its first primary creation on this current incarnation, after the entire
-original window, still returns404. Q's original window remains unchanged
-until its own deadline.
+original window, still returns404. Q's original window completes at17:04:06.851UTC after10801.147seconds,
+also89 actual v1 samples/88 Project-not-found/one expired-token401.
+Both first primary creations after their complete original windows still
+return404,0.449/0.477seconds. The final exact-principal directory read
+at17:04:37.496UTC returns four roles/no next page, neither GA nor PRA.
+No additional consent write or Agent Identity management call is made.
 
 The [sanitised machine evidence](../gates/g8-proof-4-evidence.json)
 retains each request, outcome, duration and observed identity change.

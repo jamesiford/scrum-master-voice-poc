@@ -19,6 +19,10 @@ fallback or SDK-only repair is established or shipped. Full zavag9 cycles remain
 pending measured repair and fresh portal/media privileged consent.
 Keep Direct/Acs/Share, Simulated Room, native non-recording and all
 historical failed/not_run gates; see `gates/M11-gates.md`.
+Both original three-hour lookup windows complete89 actual v1 reads each:
+88 Project-not-found and one expired-token401, with renewal gaps retained.
+Post-window primary creation still404 for both. Original19 privileged reads
+and a final exact-principal check do not establish active GA/PRA authority.
 
 ## Round 2 knowledge (ADR0046)
 
