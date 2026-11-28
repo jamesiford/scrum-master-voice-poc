@@ -8,6 +8,62 @@
 
 ### M11 acceptance boundary
 
+**Round 2 reconciliation (28 November 2026):** film audit/Live hop counters,
+readable roster/guest names and approved atomic re-seed are built, not
+remaining product work. Per-item TeamRecords fixes growing card/follow-up/
+activity documents (zero413/5,400records/300 synthetic standups), without
+removing the platform's individual-item limit. The portal has two configured
+tests. Latest synthetic G7 passes112cases/date48/calendar40; real employee/
+CI/IQ acceptance remains n0. G1/G4/G8 stay failed, G3 measured and G9
+historically measured3sessions/36turns/3audit chains, not the full matrix.
+Native/Copilot/G10/G11 live acceptance is not_run,n0.
+Completed zavaw3 IQ consent/catalogue/admin-sign-in is not reopened.
+
+Latest separate G8 investigation is zavag9/westus3,0/2 full cycles.
+Earlier zavag8/westus3 proof1/2 is historical; its26-resource footprint
+was disposed in PR25. Prompt-only and alias controls still reproduce
+same-name404; no safe repair is established. ADR0047/evidence are copied
+for reconciliation, not its separate g9 hook changes: this runtime is
+based on the required m11-p13-iq branch. Do not execute historical
+teardown commands or broaden scope. Final checkpoint measurements are
+`gates/r2-reconcile-M11.json`. No new feature, use case (6.1.4) or endpoint
+(14) is introduced.
+
+**G8 continuation evidence:** a prompt-only namespace with a genuinely
+deployed model reproduces the immediate second-incarnation404 without
+hosted execution. Changing only the resource group/full ARM ID does not
+repair it. This is causal discrimination, not full-cycle credit, a new
+adapter or an implementation diagnosis. Required full cycles remain0/2;
+see ADR0047 and `gates/g8-proof-4-attempt2-evidence.json`.
+The two cross-name controls fail and their fresh unequal-name positive
+control succeeds31.561s; no specific cache/key or Basic reset is proved.
+The bounded investigation finishes without a shipped repair or full-cycle
+credit, and all four new owned scratch groups are disposed.
+
+**Current fourth G8 investigation (ADR0047):** fresh zavag9/westus3 only,
+never protected zavaw3/mcm or eastus2. Two successful FULL empty up/verify
+cycles with intervening purge remain required; current newcycles0/2.
+Same-name project404 persists despite new ARM internal IDs and working
+changed-name controls. Actual create-first SDK second cycles fail on both
+frontends; the earlier C read-precheck failure was not a second SDK create.
+H's accepted write and paired frontend divergence are not a lifecycle fix,
+and no alternate hostname is shipped. Only exact-agent absence can satisfy
+the cleanup hook; project/workspace/subdomain404s fail closed.
+No catalogue use case (6.1.4), API (14), Domain rule or adapter default
+changes. Earlier zavag8/eastus2 scopes below are historical evidence.
+The U/V minimal first create-to-Active57.969/51.131seconds and
+purge84.967/82.249seconds are not full-cycle credit. Original privilege
+reads complete19/19 without Global Administrator observed; final exact
+principal read has neither GA nor PRA. Both original three-hour project
+windows complete89 v1 samples each:88 project404/one expired-token401,
+gaps retained, and first primary creation after each window still404.
+The bounded investigation is complete without a proven repair. Authorised
+scratch30-resource and retired zavag8 26-resource disposal complete in
+1140.563/1564.758seconds, including active/deleted Foundry-name absence.
+The zavag9 group404 at17:51:12UTC confirms no provisioned media VM;
+disposal earns no full-cycle credit and does not prove directory/Key Vault
+soft-delete absence.
+
 **Round 2 native board (ADR0045):** G4 is automatic screen-share reception
 for all participants/guests, intuitive legibility, the same browser content,
 and first/change delivery<=2seconds, not raster identity. Native standup
@@ -106,7 +162,8 @@ They used the existing Easy Auth credential only in memory; deployed
 managed-identity federation and real source/member enforcement remain
 unproved. Work IQ metadata adapters are real but unregistered in the
 deployed API image `git-3d24f8e`; no content consumer is enabled.
-G7 fails revised dates (75%, n=8); historical fallback p50 regression is +6.19%
+Historical G7 failed revised dates (75%, n=8); latest synthetic48/48 passes.
+Historical fallback p50 regression is +6.19%
 (n=10 before, n=12 after). No threshold or Domain rule was changed to pass.
 
 **G8 recovery (ADR0031):** exact zavagf/eastus2 is admitted by native hooks,
@@ -335,7 +392,7 @@ External dependencies:
 | Hosting | **Azure Container Apps** (two apps: `api`, `bridge`; **As built**: West US 3, one `api` replica because live state is in memory) |
 | Deploy | **azd** + Bicep (Azure Verified Modules where convenient) |
 | Telemetry | **As built (M11 9):** content-free OpenTelemetry to Application Insights, team/session hops, bridge/host propagation, counters/histograms and shared workbook. Export uses `APPLICATIONINSIGHTS_CONNECTION_STRING` or explicit `AzureMonitor:ConnectionString` SDK configuration. Live API/bridge/model/approved-write trace is checked (211hop samples); native/hosted acceptance is not established. G7 fails dates75%n8; live Foundry quality conflicts with content capture OFF and real-model CI needs its approved OIDC configuration (ADR 0028, DEPLOY.md). |
-| Tests | xUnit, hand-written port fakes and real mediator; NetArchTest.Rules 1.3.2; standup and retrospective Simulated Room E2E. Portal has no test suite |
+| Tests | xUnit, hand-written port fakes and real mediator; NetArchTest.Rules 1.3.2; standup and retrospective Simulated Room E2E; portal has two participant-name tests |
 
 ---
 
@@ -1301,7 +1358,7 @@ checks with passing evidence after one unchanged retrospective retry, all
 three builds/checks and zavaw3 verify8/8. Initial retro11/12 aggregate,
 latest fallback p95+12.75% and G7 dates75%n8 remain explicit failures/risks;
 goldens, thresholds and Domain rules are unchanged (ADR0030).
-Real Teams/Copilot rehearsal and film UI/reset enhancements remain follow-ons. No native,
+Real Teams/Copilot rehearsal remains a follow-on; film UI/reset is delivered. No native,
 knowledge or Work IQ acceptance is inferred from scripted Direct runs.
 
 **M11 redo reconciliation (27 November 2026):** one aggregate.NET run
@@ -1414,7 +1471,7 @@ Keep Acs/Share until real meeting acceptance. No extra secret or resource.
 - **As built:** a repository contract exists for `ISessionRepository` only (`SessionRepositoryContract`), and it runs against the JSON-file implementation only. There is no Cosmos run and no contract for the other repositories. This is a known gap.
 - One Playwright test that runs a scripted standup in the Simulated Room using the demo cast, and asserts that the session completes with events, an absent mark and follow-ups created.
 - **As built** (see `AS-BUILT.md` 9 for the current counts): Added: utterance classification, item linking, deferral and circle-back, retraction, reporting priorities, no-response follow-ups. The Playwright Simulated Room test passes (6 checks) and a scripted "messy standup" exercised every reactive path against the real gateway. The Cosmos repository contract test is not yet automated.
-- **M11 test checkpoint:** all seven .NET suites, including AgentHost and Windows MediaBot, run together; bridge unit and both Simulated Room E2E suites are counted separately. The portal has no configured test suite: its build, typecheck and lint are checks, not test counts. Measured checkpoint results are in `gates/M11-gates.md`.
+- **M11 test checkpoint:** all seven .NET suites, including AgentHost and Windows MediaBot, run together; bridge unit and both Simulated Room E2E suites are counted separately. The portal has two configured participant-name tests; build, typecheck and lint are separate checks. Measured checkpoint results are in `gates/M11-gates.md`.
 - No evaluation pipeline in the PoC. The human Scrum Master's judgement in the demo is the quality bar; collect transcripts for production evaluations.
 
 ---

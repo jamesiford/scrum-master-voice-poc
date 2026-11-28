@@ -1,5 +1,194 @@
 # Deploying the current solution
 
+## Final round-two deployment (28 November 2026)
+
+Only existing zavaw3/westus3 is the filming runtime. Deploy the committed
+API/portal and bridge with `deploy-service.ps1` using validated ACR digests,
+preserving identities, secrets, scale and unrelated configuration.
+Do not provision the full template, republish stable hosted4, change
+Acs/Share/Direct or optimisation=false, or run any G8 lifecycle here.
+The required m11-p13-iq base does not include PR25's separate g9 hook
+changes; its ADR0047/evidence are reconciled as documentary history.
+Current G8 investigation is zavag9/westus3, failed0/2 with no safe repair.
+Retired zavag8's26-resource group is disposed; all older retained-resource/
+eastus2/teardown instructions below are historical, not executable actions.
+
+The operator authorises **one scoped start** of existing
+vm-media-3fsyvjqqjw5go for this final verification. Read/record power state
+before/after, verify trusted native readiness, run the mandatory script,
+then deallocate it at the end. API/bridge stay running. No governance
+change, new SKU or second allocation is inferred. Existing compute is
+estimatedUSD0.35-0.38/hour while allocated; new fixed resourcesUSD0/hour.
+Native availability after deallocation is intentionally offline, not a
+live Teams acceptance pass or a failure of the default ACS path.
+
+```powershell
+azd exec -e zavaw3 -- pwsh -NoProfile -File infra\hooks\deploy-service.ps1 -Service api -BuildOnly
+azd exec -e zavaw3 -- pwsh -NoProfile -File infra\hooks\deploy-service.ps1 -Service bridge -BuildOnly
+# After validating both current source digests, deploy with -ValidatedDigest.
+azd exec -e zavaw3 -- pwsh -NoProfile -File infra\hooks\verify.ps1 -Runs 1 -GateOutput .m11-plan\run-log\r2-final-verify\runs
+azd exec -e zavaw3 -- pwsh -NoProfile -File infra\hooks\demo-reseed.ps1 -TeamId team-payments
+# Inspect the exact proposal and operation, then explicitly approve:
+azd exec -e zavaw3 -- pwsh -NoProfile -File infra\hooks\demo-reseed.ps1 -TeamId team-payments -OperationId <id> -Approve
+```
+
+Film audit/hops/names/approved atomic reset and per-item storage are delivered.
+The platform still limits individual Cosmos items; the growing-history413
+defect is fixed (5,400records/300standups/zero413), not a reset prerequisite.
+Latest G7 synthetic dates48/48/calendar40/40 pass; human/CI/IQ remains n0.
+Final measured checkpoint state is `gates/r2-reconcile-M11.json`.
+Completed zavaw3 consent/catalogue/admin sign-in is not a human gate.
+Remaining exact organiser/persona/source/billing/Exchange/CI actions below
+still apply; missing real users cannot be replaced by administrator tokens.
+
+## G8 fourth attempt: zavag9 only (ADR0047)
+
+The current proof target is fresh `zavag9`/westus3, exact resource group
+`rg-zava-scrum-zavag9` in subscription
+`4b0dd31f-5379-4acc-8dcd-60f2929d2513`. Older zavag8/eastus2 commands below
+are historical evidence, not current lifecycle instructions. Never tear
+down zavaw3/mcm or rotate resource names between the two proof cycles.
+Only the authorised retired zavag8 group may be deleted after copying its
+evidence. The isolated owned westus3 scratch group is deleted after tests.
+
+Attempt2's new prompt-only control reproduces the same-name404 without
+hosted runtime: fresh creation/read200 in35.382s, exact purge89.229s,
+second creation/read404 in22.357s. Changing only the owned resource group
+still gives creation/read404 in17.650s despite a different full ARM ID.
+These immediate controls narrow the cause, not the required two-cycle proof.
+The [attempt2 ledger](gates/g8-proof-4-attempt2-evidence.json) records new
+iterations separately; no exhausted waits or consent probes are replayed.
+Custom-subdomain controls are diagnostic, never an endpoint-rotation fix:
+the documented subdomain cannot change on a live account.
+Both cross-name controls fail, while a fresh unequal-name positive control
+creates/reads200 in31.561s. This validates the control configuration but
+does not expose a safe reset for the reused aliases. All four new owned
+scratch groups/five scoped deleted-account names are absent. The repair
+and full proof remain incomplete0/2; no unsupported Basic reset, BYO
+substitution or full-cycle retry is performed. A continuation requires a
+new supported same-input repair, then the exact consent authority below;
+the completed SDK, wait, alias and privilege probes must not be replayed.
+
+**G8-DEPLOYER-AUTHORITY, Global Administrator or Privileged Role Administrator:**
+activate the signed-in deployment account's authorised directory role for
+the fresh portal's delegated consent and dedicated media permission.
+Actual portal consent returned403 `Authorization_RequestDenied` at
+13:48:13UTC on28November, request
+`bedbc1ba-13c5-4c61-ad2a-b2f54914761e`, `Insufficient privileges to complete
+the operation.` The app registration itself exists; rerun the idempotent
+hook, do not create a replacement app or broaden the Azure CLI scopes.
+The original ten-minute privileged window completes19/19 successful reads
+over10831.262seconds, without observing Global Administrator. Final
+exact-principal read17:04:37UTC has four roles/no next page, neither GA nor PRA; no
+consent writes are repeated while authority is absent. Completed zavaw3
+consents/catalogue/admin-sign-in gates are not reopened.
+
+```powershell
+azd exec -e zavag9 -- pwsh -NoProfile -File infra\hooks\entra-portal-app.ps1
+azd exec -e zavag9 -- pwsh -NoProfile -File infra\hooks\media-host.ps1 -ConsentOnly
+```
+
+Both full empty up/verify cycles remain unrun after the bounded minimal
+lifecycle investigation and privilege reads fail to establish a repair or
+active consent authority. Immediate recreation
+and a ten-minute quiet period initially return404. An account-advertised
+alternate frontend initially works, but its repeated same-name read
+prechecks fail before a second SDK create: **do not change hostname or add
+an endpoint fallback without complete lifecycle and runtime proof**.
+That experimental setting is not in the templates or fresh inputs.
+The actual minimal SDK first cycle is Active in32943ms, create-to-readback
+60.791seconds; its purge84.251seconds does not repair the second cycle.
+A transient DNS NXDOMAIN is not proof the names are globally released.
+ADR0047 and the gate table retain the controlled alternatives.
+Even two stable NXDOMAIN samples/two minutes apart plus active/deleted
+ARM404 fail after recreation. Current ARM2026-11-01 fails52/52 second
+reads; an explicit account-only Agents capability host also fails. Neither is
+shipped as a fix. The deployer already has inherited Foundry User/Owner,
+so adding another role is not the demonstrated repair.
+The [request ledger](gates/g8-proof-4-evidence.json) preserves every
+collected iteration; bounded collection is complete, not a full-cycle receipt.
+Confirmed project-route absence before parent deletion also fails52/52.
+A fixed non-default target fails52/52 after parent DELETE504 is resolved
+by absence readback, not a blind deletion retry. Its previously unprimed
+default project returns200; Connections/deployments on recreated C also
+return200 while Agents404. These narrow the failed service/lifetime boundary,
+but do not prove the internal cache or workspace mechanism. AppLens does not
+support Foundry; the documented older purge API also fails52/52.
+Project-only recreation succeeds twice while retaining the parent account
+identity, but cannot count as empty G8. Resetting the failed recreated child
+under its current parent does not repair it. The used Agents namespace fails
+specifically across parent-account incarnation, not every project deletion.
+Original A/Q polling encounters401 near token expiry; normal CLI renewal
+restores404 and proactive UTC-expiry renewal resumes the original deadlines,
+with the interruption explicitly retained rather than invented samples.
+An equivalent temporary scoped Foundry User refresh fails53/53 reads and
+is removed/read404; do not add it to deployment. Audit-only collection returns
+zero rows after six failed Agents reads, not a diagnosis. Authoritative
+subdomain availability succeeds twice/two minutes apart after purge,
+121.715seconds, yet the third-incarnation lookup fails52/52 reads.
+Endpoint disable/last-version deletion and recovery-without-purge each
+still fail52/52 subsequent reads. They are isolated diagnostics, not
+accepted full-empty teardown repairs.
+The current retired zavag8 inventory is copied to the credential-free ledger:
+26 resources at15:12:21UTC, including a storage Event Grid system topic,
+with its media VM deallocated. The older25-resource inventory below remains
+historical; the registry/workspace were retained until their dependent
+experiments completed, then disposed with the authorised retired group.
+Successful Connections/deployments versus failed Agents controls followed
+by900seconds and another owned-only Audit query still yield zero rows.
+Exact server-filtered principal/Global-Administrator read at15:39:23UTC
+returns zero assignments/no next page; the completed original three-hour
+window and final authority read are recorded above. Final source builds
+pass again, solution36.921seconds with zero
+warnings/errors and18/21 focused hook checks; no full suites are run.
+The earlier alias conclusion is corrected: second SDK creation was not
+attempted after the failed read precheck. A first direct H v1 POST now
+creates version1 in23.510seconds; primary version read remains404 while
+alternate read returns200/Active,26/26 paired samples for each frontend.
+Actual create-first SDK controls now fail at second CreateAgentVersion on
+both frontends: U first create57.969seconds/purge84.967seconds and V first
+create51.131seconds/purge82.249seconds. No list precheck prevented either
+second creation. SDK v1, hosted definition/protocols and caller metadata
+match raw REST; a direct raw U POST also404 on the exact failed incarnation.
+H's accepted write is not a REST repair. No endpoint or lifecycle fix is
+shipped; two full identical-input cycles remain0/2.
+Changing only U's agent name also fails404. Exact first-C directory audit
+targets and project-owner associations yield36entries across seven owned
+targets: three agent-associated principals/two applications record
+hard-delete before parent purge, and both managed principals record removal.
+This is not complete current related-object absence. Do not add directory
+management grants or Standard/BYO storage as an unverified Basic repair.
+A's original three-hour window completes10801.987seconds with89 actual
+v1 reads:88 Project-not-found and one expired-token401, gap retained.
+Q also completes its original10801.147second window,89 actual reads:
+88 Project-not-found/one expired-token401. First primary creations after
+both complete windows still404,0.449/0.477seconds. Do not replace the
+recorded gaps or actual denominators with91/91 claims.
+
+**Final authorised disposal:** scratch `rg-zava-g8b-repro-e31974b3`
+30-resource inventory and all14 recorded active/deleted Foundry account
+names are absent after1140.563seconds. Retired `rg-zava-scrum-zavag8`
+26-resource inventory and its active/deleted Foundry account name are
+absent after1564.758seconds, completed17:51:11UTC. Both deletion preflights
+validated exact owned tags/location/inventory; neither is the G8 down hook
+or earns cycle credit. The private disposal guard initially rejected an
+exact named-agent absence because JSON escaped its apostrophe; parsing
+the error fixed that local false rejection without broadening the absence
+predicate or replaying successful deletes. `rg-zava-scrum-zavag9` returns404
+at17:51:12UTC: no VM was provisioned, so deallocation is not applicable.
+Directory-object cascades and soft-deleted Key Vault absence are not
+established. All bounded controls are complete; no safe repair is proven,
+so both full cycles remain unrun rather than attempting an unchanged
+known-failing deployment or circumventing the separate consent gate.
+
+The cleanup hook now requires the exact requested-agent absence response;
+workspace/project/subdomain404s refuse teardown. Eighteen targeted checks
+and all three builds pass; no full suites. No manual quiet-period
+instruction or unverified source correction is accepted as G8. Preserve native=true,
+`Standard_D4als_v7`, Gen2, disposable-vault protection=false and managed
+Voice Live (`PROVISION_REALTIME_MODELS=false`); other required resources
+and actual audio/approved-write verification remain mandatory.
+
 ## Round 2 native board (ADR0045)
 
 Keep Acs/Share/Direct and Simulated Room. Native runtime changes are
@@ -924,8 +1113,8 @@ the earlier smaller-footprint rebuild as final G8, or unbuilt knowledge/
 Work IQ as delivered. Conditional Access policy changes remain outside this
 run. Record the approved chapter substitutions and outstanding gates in the
 film brief before narration or capture; no Presenter Pack change is authorised.
-The dedicated audit portal page, Live per-hop panel, complete readable speaker
-names and atomic Sprint 43/roster/cast reset are still separate product work.
+The dedicated audit portal page, Live per-hop panel, readable speaker
+names and approved atomic roster/cast/item reset are delivered (ADRs0036/0037).
 
 **FILM-ASSETS, James Ford (recordings/backup owner) and Scout (film tooling):**
 restore the authorised Edition B tooling, raw clips and original seven Admin

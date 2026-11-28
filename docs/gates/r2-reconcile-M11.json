@@ -1,0 +1,38 @@
+{
+  "step": "r2-reconcile",
+  "date": "2026-11-28",
+  "status": "partial",
+  "runtimeBase": "m11-p13-iq",
+  "documentationEvidenceBranch": "m11-p13-g8b",
+  "aggregate": {
+    "dotnet": {
+      "total": 1100,
+      "passed": 1100,
+      "failed": 0,
+      "skipped": 0,
+      "suites": {
+        "Domain": 464,
+        "Application": 252,
+        "Infrastructure": 144,
+        "Api": 190,
+        "Architecture": 16,
+        "AgentHost": 9,
+        "MediaBot": 25
+      }
+    },
+    "bridgeUnit": {"passed": 13, "failed": 0},
+    "portal": {"passed": 2, "failed": 0},
+    "knowledgeTool": {"passed": 16, "failed": 0},
+    "pureChecks": {"greenfield": 20, "cleanup": 14, "demoConfiguration": 7, "demoParsers": 3, "knowledgeConsent": 7, "knowledgeParsers": 2},
+    "bridgeE2e": {"status": "running", "expected": 12},
+    "build": "pass",
+    "typecheckAndLint": "pass",
+    "format": "running"
+  },
+  "gates": {"G1":"failed","G2":"not_run","G3":"measured","G4":"failed","G5":"not_run","G6":"not_run","G7":"measured","G8":"failed","G9":"measured","G10":"not_run","G11":"not_run"},
+  "defaults": {"bridge":"Acs","board":"Share","voice":"Direct","optimiseTurnPreparation":false,"nativeRecording":false,"hostedStable":4},
+  "deployment": {"status":"not_run","environment":"zavaw3","region":"westus3"},
+  "reseed": {"status":"not_run"},
+  "newFixedResourcesUsdPerHour": 0,
+  "humanAcceptance": {"nativeJoins":0,"nativeAttribution":0,"nativeBargeIn":0,"boardParticipantDelivery":0,"copilot":0,"isolationMatrix":0,"knowledge":0,"workIq":0}
+}
