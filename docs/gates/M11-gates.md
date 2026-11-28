@@ -42,6 +42,8 @@ native non-recording and false optimisation remain unchanged.
 | Actual create-first SDK U, Services frontend | First Active32810ms/create57.969s/purge84.967s; second exact-name SDK CreateAgentVersion itself returns404 Project-not-found, without a read precheck |
 | Actual create-first SDK V, Account frontend | First Active31511ms/create51.131s/purge82.249s; second exact-name SDK CreateAgentVersion itself returns404 Project-not-found, without a read precheck |
 | SDK/raw equivalence controls U | Captured SDK POST uses v1 and the same hosted definition/protocols; caller/tenant/audience match explicit CLI. Raw POST on this exact failed incarnation also404/0.482s; no SDK-only defect established |
+| Changed agent name under failed U | New owned agent-name POST still404/0.699s with same account/project; failure is not confined to the old agent name |
+| Exact C directory audit targets | Seven owned targets/36entries: three agent-associated principals/two applications record successful hard-delete before parent purge; old project/account managed principals record removal. Complete current directory absence is not assumed |
 
 Actual portal consent403 `Authorization_RequestDenied` at13:48:13UTC and
 dedicated media app write403 at13:52:23UTC are separate authority failures,

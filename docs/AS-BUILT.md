@@ -9,9 +9,13 @@ workspace, subdomain or unrelated-agent404. Eighteen focused checks and
 all three source builds pass; no Application/Domain/API or default change.
 
 The exact account/project recreation fails while changed-name controls
-work. An alternate service hostname is disproven by its own repeated
-cycle and is not shipped. Actual minimal first SDK32943ms/Active and
-purge84.251seconds are not full G8 credit. Full zavag9 cycles remain0/2
+work. C's second SDK create was never attempted after its failed read
+precheck; actual create-first U/V controls now fail at second SDK creation
+on both frontends. First create-to-Active57.969/51.131seconds and
+purge84.967/82.249seconds are not full G8 credit. H instead has26/26
+primary404 versus26/26 alternate Active reads after an accepted raw POST;
+raw U creation and a new agent-name control still404. No endpoint
+fallback or SDK-only repair is established or shipped. Full zavag9 cycles remain0/2
 pending measured repair and fresh portal/media privileged consent.
 Keep Direct/Acs/Share, Simulated Room, native non-recording and all
 historical failed/not_run gates; see `gates/M11-gates.md`.

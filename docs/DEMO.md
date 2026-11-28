@@ -4,8 +4,10 @@
 
 Fresh zavag9 is not yet a proven demo deployment: full empty cycles0/2.
 Do not substitute alternate Foundry hostnames, rotate names, bypass
-project404 cleanup or ask the presenter to wait manually. The alternate
-frontend's first Active version does not survive its repeated lifecycle.
+project404 cleanup or ask the presenter to wait manually. Actual
+create-first SDK controls fail at second creation on both frontends.
+An accepted H write with alternate Active/primary404 readback is not
+two repeatable full cycles or a demonstrated endpoint repair.
 DEPLOY.md/ADR0047 record bounded diagnosis and the exact fresh consent
 authority. Existing Direct/Acs/Share and Simulated Room remain unchanged;
 no protected deployment or presenter pack is modified.

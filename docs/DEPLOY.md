@@ -89,6 +89,12 @@ second creation. SDK v1, hosted definition/protocols and caller metadata
 match raw REST; a direct raw U POST also404 on the exact failed incarnation.
 H's accepted write is not a REST repair. No endpoint or lifecycle fix is
 shipped; two full identical-input cycles remain0/2.
+Changing only U's agent name also fails404. Exact first-C directory audit
+targets and project-owner associations yield36entries across seven owned
+targets: three agent-associated principals/two applications record
+hard-delete before parent purge, and both managed principals record removal.
+This is not complete current related-object absence. Do not add directory
+management grants or Standard/BYO storage as an unverified Basic repair.
 
 The cleanup hook now requires the exact requested-agent absence response;
 workspace/project/subdomain404s refuse teardown. Eighteen targeted checks

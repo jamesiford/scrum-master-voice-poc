@@ -151,6 +151,23 @@ same tenant, caller and AI audience as explicit CLI. No SDK-only defect or
 safe lifecycle fix is established. No repair is shipped or full-cycle credit
 assigned. Recorded identities are retained; no CLI token is used
 against Agent Identity management APIs, which current Learn rejects.
+Changing only U's agent name also returns404 in0.699seconds. Exact
+first-C directory audit filters return4 blueprint-principal and6 default
+instance entries; each includes successful hard-delete around14:00:42-
+14:00:43UTC, before project/account purge. This narrows a retained
+per-agent-principal hypothesis, but is not current object readback or proof
+that every related application/shared-project identity was removed.
+Only ordinary AuditLog reads were used, not Agent Identity management.
+Current operator recovery guidance still applies to Standard/BYO storage;
+its destructive capability-host reset is not a documented Basic reset.
+Project-owner audit associations identify two application targets and a
+further related principal without an identity-management call. Seven
+unique owned targets yield36 audit entries: all three agent-associated
+principals and both applications record successful hard-delete before
+parent purge; old project/account managed principals record removal.
+This is recorded operation evidence, not current directory-object absence.
+Neither an undeleted per-agent application nor an unremoved observed
+principal is established as the namespace cause.
 
 The [sanitised machine evidence](../gates/g8-proof-4-evidence.json)
 retains each request, outcome, duration and observed identity change.
