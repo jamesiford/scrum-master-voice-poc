@@ -14,6 +14,10 @@ no protected deployment or presenter pack is modified.
 Both complete three-hour lookup controls still fail; actual89-read
 denominators and credential gaps are retained. Fresh consent authority
 remains absent after19 privileged reads and final exact-principal read.
+Bounded collection and authorised scratch/retired zavag8 ARM disposal are
+complete. Zavag9's group is absent at17:51:12UTC; no VM was provisioned
+or deallocated there. These cleanup outcomes do not repair G8 or supply
+a runnable zavag9 demo.
 
 ## Round 2 knowledge fixture handoff
 

@@ -47,7 +47,7 @@ reads; an explicit account-only Agents capability host also fails. Neither is
 shipped as a fix. The deployer already has inherited Foundry User/Owner,
 so adding another role is not the demonstrated repair.
 The [request ledger](gates/g8-proof-4-evidence.json) preserves every
-collected iteration; it is still in progress, not a full-cycle receipt.
+collected iteration; bounded collection is complete, not a full-cycle receipt.
 Confirmed project-route absence before parent deletion also fails52/52.
 A fixed non-default target fails52/52 after parent DELETE504 is resolved
 by absence readback, not a blind deletion retry. Its previously unprimed
@@ -73,13 +73,14 @@ accepted full-empty teardown repairs.
 The current retired zavag8 inventory is copied to the credential-free ledger:
 26 resources at15:12:21UTC, including a storage Event Grid system topic,
 with its media VM deallocated. The older25-resource inventory below remains
-historical; the current registry/workspace are retained only until their
-dependent experiments complete.
+historical; the registry/workspace were retained until their dependent
+experiments completed, then disposed with the authorised retired group.
 Successful Connections/deployments versus failed Agents controls followed
 by900seconds and another owned-only Audit query still yield zero rows.
 Exact server-filtered principal/Global-Administrator read at15:39:23UTC
-returns zero assignments/no next page; the original three-hour read window
-continues. Final source builds pass again, solution36.921seconds with zero
+returns zero assignments/no next page; the completed original three-hour
+window and final authority read are recorded above. Final source builds
+pass again, solution36.921seconds with zero
 warnings/errors and18/21 focused hook checks; no full suites are run.
 The earlier alias conclusion is corrected: second SDK creation was not
 attempted after the failed read precheck. A first direct H v1 POST now
@@ -104,6 +105,22 @@ Q also completes its original10801.147second window,89 actual reads:
 88 Project-not-found/one expired-token401. First primary creations after
 both complete windows still404,0.449/0.477seconds. Do not replace the
 recorded gaps or actual denominators with91/91 claims.
+
+**Final authorised disposal:** scratch `rg-zava-g8b-repro-e31974b3`
+30-resource inventory and all14 recorded active/deleted Foundry account
+names are absent after1140.563seconds. Retired `rg-zava-scrum-zavag8`
+26-resource inventory and its active/deleted Foundry account name are
+absent after1564.758seconds, completed17:51:11UTC. Both deletion preflights
+validated exact owned tags/location/inventory; neither is the G8 down hook
+or earns cycle credit. The private disposal guard initially rejected an
+exact named-agent absence because JSON escaped its apostrophe; parsing
+the error fixed that local false rejection without broadening the absence
+predicate or replaying successful deletes. `rg-zava-scrum-zavag9` returns404
+at17:51:12UTC: no VM was provisioned, so deallocation is not applicable.
+Directory-object cascades and soft-deleted Key Vault absence are not
+established. All bounded controls are complete; no safe repair is proven,
+so both full cycles remain unrun rather than attempting an unchanged
+known-failing deployment or circumventing the separate consent gate.
 
 The cleanup hook now requires the exact requested-agent absence response;
 workspace/project/subdomain404s refuse teardown. Eighteen targeted checks

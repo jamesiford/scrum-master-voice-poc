@@ -2,8 +2,8 @@
 
 ## G8 fourth investigation: zavag9/westus3 (ADR0047)
 
-**G8 remains failed; fresh full cycles0/2.** This is an investigation
-checkpoint, not a greenfield success or a source-only repair claim.
+**G8 remains failed; fresh full cycles0/2.** This is a completed bounded
+investigation, not a greenfield success or a source-only repair claim.
 Protected deployments are untouched; Direct/Acs/Share, Simulated Room,
 native non-recording and false optimisation remain unchanged.
 
@@ -45,6 +45,9 @@ native non-recording and false optimisation remain unchanged.
 | Changed agent name under failed U | New owned agent-name POST still404/0.699s with same account/project; failure is not confined to the old agent name |
 | Exact C directory audit targets | Seven owned targets/36entries: three agent-associated principals/two applications record successful hard-delete before parent purge; old project/account managed principals record removal. Complete current directory absence is not assumed |
 | First primary create A/Q after original windows | Both still404 after complete three-hour read windows,0.449/0.477s; accepted H creation is not a general aged-create repair |
+| Authorised scratch disposal |30-resource group and all14 recorded active/deleted Foundry names absent,1140.563s; no full-empty-cycle credit |
+| Authorised retired zavag8 disposal |26-resource group and one active/deleted Foundry name absent,1564.758s, completed17:51:11UTC; no full-empty-cycle credit |
+| Final zavag9 footprint |Group404 at17:51:12UTC; never provisioned, VM deallocation not applicable. No directory/Key Vault soft-delete absence claim |
 
 Actual portal consent403 `Authorization_RequestDenied` at13:48:13UTC and
 dedicated media app write403 at13:52:23UTC are separate authority failures,
@@ -58,8 +61,9 @@ zero warnings/errors. No full suites or new latency probes are run.
 The isolated hosted tool's existing NU1603 warning, Bicep's existing
 dependsOn warning and portal's existing bundle advisory remain visible.
 [Credential-free request/event evidence](g8-proof-4-evidence.json)
-records every collected iteration and actual internal IDs, with explicit
-in-progress collection. The deployer already inherits Foundry User and
+records every collected iteration and actual internal IDs; bounded
+collection is complete, repairProven=false/fullEmptyCycles=0.
+The deployer already inherits Foundry User and
 Owner; a temporary equivalent scoped role failed and was removed, and no
 role workaround is shipped. Current first-party westus3
 retail meters confirmUSD0.0994/vCPU-hour and0.0118/GiB-hour:

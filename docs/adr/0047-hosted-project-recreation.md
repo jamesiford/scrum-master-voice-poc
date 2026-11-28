@@ -1,7 +1,7 @@
 # ADR 0047: Diagnose hosted project recreation before claiming G8
 
 Date: 2026-11-28
-Status: Investigation in progress; no lifecycle repair claimed
+Status: Bounded investigation complete; G8 unresolved, no lifecycle repair claimed
 
 ## Scope and established evidence
 
@@ -73,7 +73,7 @@ subsequent DNS read resolves again without account recreation. A single
 DNS failure is not a verified global name-release predicate. Stable release
 and the current registered/documented ARM API2026-11-01 are separate
 bounded experiments, not accepted repairs. The original two-minute
-project polls and ten-minute privilege reads continue to their bounds.
+project polls and ten-minute privilege reads completed their bounds below.
 
 Two stable NXDOMAIN samples for both old R domains, two minutes apart,
 plus active/deleted account ARM404, still produce404 after exact-name
@@ -130,7 +130,7 @@ settings redirect to environment setup; they do not document a Basic-mode
 namespace-reset operation. Final source builds pass again, solution
 36.921seconds/zero warnings/errors, with18/21 focused checks. Exact server-side
 principal/Global-Administrator filtering returns zero assignments/no next
-page at15:39:23UTC; the original privileged read window continues.
+page at15:39:23UTC; the original privileged read window completed below.
 
 Further H evidence changes the interpretation: despite failed primary
 lookup, a first direct v1 POST creates version1 in23.510seconds with a new
@@ -184,6 +184,21 @@ return404,0.449/0.477seconds. The final exact-principal directory read
 at17:04:37.496UTC returns four roles/no next page, neither GA nor PRA.
 No additional consent write or Agent Identity management call is made.
 
+Authorised disposal completes after all study dependencies: the scratch
+30-resource group/all14 recorded active/deleted Foundry names are absent
+in1140.563seconds, and retired zavag8's26-resource group/one Foundry name
+are absent in1564.758seconds, completed17:51:11UTC. Exact owned inventory,
+tags and location are checked before either group deletion. A private
+guard's JSON-escaped apostrophe caused a false named-agent-absence rejection;
+parsing the error corrected it without relaxing semantics or replaying
+successful deletes. Zavag9 group404 at17:51:12UTC confirms no provisioned
+VM, not a deallocation. No complete directory cascade or soft-deleted
+Key Vault absence is claimed. Disposal is not the shipped G8 down hook
+and earns zero full-cycle credit. Bounded evidence collection is complete;
+the implementation cause/safe repair remain unproven, so neither full
+zavag9 cycle was attempted. The provider failure is independent of
+the separate consent authority gate, not a human-only blocked result.
+
 The [sanitised machine evidence](../gates/g8-proof-4-evidence.json)
 retains each request, outcome, duration and observed identity change.
 Current unauthenticated Azure Retail Prices API westus3 meters are
@@ -200,18 +215,19 @@ NU1603 dependency-resolution warning; Bicep retains its existing
 observability dependsOn warning. Neither is hidden as a lifecycle success.
 
 Do not ship speculative waits, name rotation, capability hosts, broad roles
-or a success-shaped teardown bypass. Compare immediate same-name recreation,
-an automated ten-minute quiet period and confirmed data-plane project
-deletion, plus project/account-name and API-version controls. Poll any
-persistent same-name lookup every two minutes for up to three hours.
-The minimal results must precede a repair and the two full empty cycles.
-The final gate table and DEPLOY instructions will record actual samples,
-including failed variants and all automated wait durations.
+or a success-shaped teardown bypass. Completed immediate/ten-minute quiet
+period, confirmed project-deletion, project/account-name and API-version
+controls do not establish a repair. Both original two-minute lookup
+windows ran for three hours with actual samples/gaps preserved above.
+Any continuation needs new causal evidence before a repair and two full
+empty cycles; repeating exhausted unchanged probes is not the next action.
+The gate table and DEPLOY instructions retain actual samples, failed
+variants and automated wait durations.
 
 Fresh portal registration succeeds, but actual delegated consent refuses
 HTTP403 `Authorization_RequestDenied` at13:48:13UTC, request
 `bedbc1ba-13c5-4c61-ad2a-b2f54914761e`: `Insufficient privileges to complete
-the operation.` Privileged reads are polled every ten minutes for three
-hours; no token loop, policy change or unrelated role grant is performed.
+the operation.` Privileged reads completed every ten minutes for three
+hours; no token loop, policy change or unrelated role grant was performed.
 This is separate from the hosted-project defect. All three source builds
 pass, .NET zero warnings/errors; no full suites are run.

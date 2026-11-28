@@ -25,6 +25,12 @@ reads complete19/19 without Global Administrator observed; final exact
 principal read has neither GA nor PRA. Both original three-hour project
 windows complete89 v1 samples each:88 project404/one expired-token401,
 gaps retained, and first primary creation after each window still404.
+The bounded investigation is complete without a proven repair. Authorised
+scratch30-resource and retired zavag8 26-resource disposal complete in
+1140.563/1564.758seconds, including active/deleted Foundry-name absence.
+The zavag9 group404 at17:51:12UTC confirms no provisioned media VM;
+disposal earns no full-cycle credit and does not prove directory/Key Vault
+soft-delete absence.
 
 **Round 2 native board (ADR0045):** G4 is automatic screen-share reception
 for all participants/guests, intuitive legibility, the same browser content,

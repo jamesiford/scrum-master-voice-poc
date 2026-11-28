@@ -23,6 +23,12 @@ Both original three-hour lookup windows complete89 actual v1 reads each:
 88 Project-not-found and one expired-token401, with renewal gaps retained.
 Post-window primary creation still404 for both. Original19 privileged reads
 and a final exact-principal check do not establish active GA/PRA authority.
+The bounded investigation and authorised ARM disposal are complete, not G8.
+Scratch30resources/all14 recorded active/deleted Foundry names are absent
+after1140.563seconds; retired zavag8's26resources/one Foundry name are
+absent after1564.758seconds. Zavag9 is not provisioned: its group404 at
+17:51:12UTC means no media VM exists to deallocate. Related directory
+objects and soft-deleted Key Vaults are not asserted absent.
 
 ## Round 2 knowledge (ADR0046)
 
