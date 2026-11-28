@@ -10,6 +10,16 @@ down zavaw3/mcm or rotate resource names between the two proof cycles.
 Only the authorised retired zavag8 group may be deleted after copying its
 evidence. The isolated owned westus3 scratch group is deleted after tests.
 
+Attempt2's new prompt-only control reproduces the same-name404 without
+hosted runtime: fresh creation/read200 in35.382s, exact purge89.229s,
+second creation/read404 in22.357s. Changing only the owned resource group
+still gives creation/read404 in17.650s despite a different full ARM ID.
+These immediate controls narrow the cause, not the required two-cycle proof.
+The [attempt2 ledger](gates/g8-proof-4-attempt2-evidence.json) records new
+iterations separately; no exhausted waits or consent probes are replayed.
+Custom-subdomain controls are diagnostic, never an endpoint-rotation fix:
+the documented subdomain cannot change on a live account.
+
 **G8-DEPLOYER-AUTHORITY, Global Administrator or Privileged Role Administrator:**
 activate the signed-in deployment account's authorised directory role for
 the fresh portal's delegated consent and dedicated media permission.

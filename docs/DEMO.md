@@ -2,6 +2,11 @@
 
 ## G8 fourth investigation
 
+Attempt2's prompt-only reproduction and different-resource-group control
+still fail after account recreation. They do not supply a runnable zavag9
+demo or justify changing names/endpoints between takes. No presenter
+action, protected deployment or default adapter changes.
+
 Fresh zavag9 is not yet a proven demo deployment: full empty cycles0/2.
 Do not substitute alternate Foundry hostnames, rotate names, bypass
 project404 cleanup or ask the presenter to wait manually. Actual

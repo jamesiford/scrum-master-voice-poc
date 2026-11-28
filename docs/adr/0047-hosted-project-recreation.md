@@ -3,6 +3,56 @@
 Date: 2026-11-28
 Status: Bounded investigation complete; G8 unresolved, no lifecycle repair claimed
 
+## Attempt2: separate the namespace from hosted runtime and ARM identity
+
+The continuation uses two new discriminating hypotheses, not another
+unchanged SDK retry, authentication loop or quiet-period poll.
+An actual prompt agent, with a deployed GlobalStandard gpt-4.1-mini
+2025-04-14 model at capacity1, creates and reads successfully in35.382seconds.
+No model invocation or hosted container is used. Exact agent deletion,
+model deletion, child deletion, parent deletion and purge complete
+in89.229seconds, with each absence read back. Immediate same-name
+recreation has new account/project internal IDs but prompt-agent version
+creation and read both return404 `Project not found`,22.357seconds overall.
+The failure therefore does not require hosted-agent container execution,
+image authentication, the hosted SDK or hosted-specific runtime state.
+
+After a further78.412second exact-owned diagnostic disposal/purge, the
+same account/project/agent/model names are recreated in a different
+owned resource group. The full parent ARM resource ID now differs,
+but both prompt creation and read still return404,17.650seconds overall.
+This is an immediate creation control, not a new three-hour persistence
+measurement. Merely changing resource group does not establish a repair;
+the failure is not confined to reusing the identical full ARM resource ID.
+All three account/project/model control-plane creations succeed.
+Resource Health is Unknown for all three, not asserted Available.
+The third incarnation is purged in79.280seconds; both groups and their
+recorded deleted-account names are confirmed absent.
+
+The orthogonal control separates the reused account resource name
+from its custom subdomain, which previous experiments kept identical.
+Reused account name/fresh advertised subdomain returns creation/read404
+in18.125seconds; fresh account name/reused advertised subdomain also
+returns creation/read404 in21.414seconds. Their purges take83.366/81.414seconds
+and the exact owned third group/two recorded deleted-account names are absent.
+These two negative outcomes alone cannot attribute the fault to either name:
+a fresh account/fresh unequal-subdomain positive control must validate
+that this configuration itself can reach Agents before drawing that inference.
+[Current custom-subdomain guidance](https://learn.microsoft.com/azure/ai-services/cognitive-services-custom-subdomains)
+says the subdomain is immutable after creation. Any changed-domain result
+is diagnostic only: rotating endpoints or resource names between G8 cycles
+would not satisfy the requirement. No reset operation, cache implementation
+or safe same-input hook repair is inferred from these observations.
+The [attempt2 request ledger](../gates/g8-proof-4-attempt2-evidence.json)
+retains every new iteration separately from the completed attempt1 ledger.
+
+All three required builds pass: .NET37.258seconds wall time with zero
+warnings/errors, portal24.746seconds and bridge16.561seconds. No full suites
+or protected-environment latency probes are rerun. Token-priced capacity1,
+S0 accounts/projects and resource groups add USD0/hour fixed; inference0
+and hosted sessions0. Existing portal chunk-size advice remains visible.
+No shipped runtime, infrastructure, roles, consent or defaults change.
+
 ## Scope and established evidence
 
 The fourth G8 attempt targets fresh `zavag9` in westus3. The teardown

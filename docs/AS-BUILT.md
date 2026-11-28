@@ -2,6 +2,15 @@
 
 ## G8 fourth investigation (ADR0047)
 
+Attempt2 reproduces the namespace failure with a genuine prompt agent and
+deployed capacity1 model, without hosted runtime or inference. Fresh
+creation/read200 in35.382s becomes creation/read404 after exact purge89.229s;
+changing the resource group/full ARM ID also gives immediate creation/read404.
+This rules out hosted execution as a necessary trigger, not a particular
+backend cache implementation. No safe repair or shipped-path change is
+established; full zavag9 cycles remain0/2. New iterations are in
+`gates/g8-proof-4-attempt2-evidence.json`.
+
 Current lifecycle/native guards target only fresh zavag9/westus3 and its
 exact group/subscription. Protected deployments are untouched. Hosted
 cleanup accepts only absence of the requested agent, not a project,

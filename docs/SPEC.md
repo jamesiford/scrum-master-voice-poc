@@ -8,6 +8,13 @@
 
 ### M11 acceptance boundary
 
+**G8 continuation evidence:** a prompt-only namespace with a genuinely
+deployed model reproduces the immediate second-incarnation404 without
+hosted execution. Changing only the resource group/full ARM ID does not
+repair it. This is causal discrimination, not full-cycle credit, a new
+adapter or an implementation diagnosis. Required full cycles remain0/2;
+see ADR0047 and `gates/g8-proof-4-attempt2-evidence.json`.
+
 **Current fourth G8 investigation (ADR0047):** fresh zavag9/westus3 only,
 never protected zavaw3/mcm or eastus2. Two successful FULL empty up/verify
 cycles with intervening purge remain required; current newcycles0/2.

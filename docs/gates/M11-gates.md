@@ -7,6 +7,34 @@ investigation, not a greenfield success or a source-only repair claim.
 Protected deployments are untouched; Direct/Acs/Share, Simulated Room,
 native non-recording and false optimisation remain unchanged.
 
+### Attempt2: new namespace and parent-key discrimination
+
+| New control | Measured outcome; n=1 per incarnation |
+| --- | --- |
+| Prompt-only fresh namespace, genuine model deployment | POST200/read200,35.382s; no hosted runtime or inference |
+| Prompt-only same-name recreation, same full ARM ID | After89.229s exact teardown/purge, new account/project internal IDs; POST404/read404,22.357s |
+| Prompt-only same-name recreation, different resource group | After78.412s further disposal/purge, different full ARM ID; POST404/read404,17.650s. Immediate outcome only, not another long wait |
+| Third incarnation disposal |79.280s; both exact owned scratch groups and recorded deleted-account names absent |
+| Reused account name, fresh advertised custom subdomain | POST404/read404,18.125s; exact purge83.366s |
+| Fresh account name, reused advertised custom subdomain | POST404/read404,21.414s; exact purge81.414s; third owned group/two recorded deleted-account names absent |
+| Resource Health | Unknown3/3, not proof of availability or application readiness |
+
+The failure reproduces without a hosted container, hosted SDK or image
+pull. Reusing the same full ARM ID is not necessary for the immediate404.
+This narrows the service namespace boundary but does not identify an
+internal implementation or a safe same-input hook repair.
+The cross-name controls need a fresh unequal-name positive control before
+attributing a fault to either name; both failures alone are not a diagnosis.
+The orthogonal account-name/custom-subdomain control is recorded in the
+[new iteration ledger](g8-proof-4-attempt2-evidence.json); changed domains
+are never G8 cycle credit or a shipped workaround. The attempt1 ledger and
+completed three-hour windows remain unchanged.
+All three required builds pass, .NET zero warnings/errors; no full suites
+or protected-environment latency reruns. Added fixed costUSD0/hour,
+actual GlobalStandard capacity1/token-priced model, inference0/hosted0.
+Fresh consent authority remains the separately documented human gate;
+no consent or privilege read loop is repeated.
+
 | Minimal control | Measured boundary / current outcome |
 | --- | --- |
 | Initial Services frontend accounts A/Q | Hosted metadata POST200 in17.25/17.56s; not Active/invocation proof |
