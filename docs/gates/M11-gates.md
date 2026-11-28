@@ -12,7 +12,7 @@ native non-recording and false optimisation remain unchanged.
 | Initial Services frontend accounts A/Q | Hosted metadata POST200 in17.25/17.56s; not Active/invocation proof |
 | Raw parent delete |409 until explicit project deletion; supported child-before-parent order adopted |
 | Fresh initial project propagation | Initial404 recovers200 without mutation; not every404 is the persistent defect |
-| Exact recreated A/account/project | New ARM internal IDs; v1/2025-05-01 lookup404; two-minute polling continues |
+| Exact recreated A/account/project | Original three-hour window10801.987s completes:89 v1 samples,88 Project-not-found/one expired-token401; credential gap retained, no recovery. Compatibility lookup also404 |
 | Changed project only under recreated A | Original account, changed project lookup200 |
 | New account B, original project name | Lookup200; rules out a globally unique project-name explanation |
 | Ten-minute quiet period after Q purge | Recreated same names initially404; two-minute polling continues |
@@ -44,11 +44,14 @@ native non-recording and false optimisation remain unchanged.
 | SDK/raw equivalence controls U | Captured SDK POST uses v1 and the same hosted definition/protocols; caller/tenant/audience match explicit CLI. Raw POST on this exact failed incarnation also404/0.482s; no SDK-only defect established |
 | Changed agent name under failed U | New owned agent-name POST still404/0.699s with same account/project; failure is not confined to the old agent name |
 | Exact C directory audit targets | Seven owned targets/36entries: three agent-associated principals/two applications record successful hard-delete before parent purge; old project/account managed principals record removal. Complete current directory absence is not assumed |
+| First primary create A after original window | Still404 after the complete three-hour read window; accepted H creation is not a general aged-create repair |
 
 Actual portal consent403 `Authorization_RequestDenied` at13:48:13UTC and
 dedicated media app write403 at13:52:23UTC are separate authority failures,
-not the provider defect. Privileged reads run every ten minutes for three
-hours. Exact action/requests are in DEPLOY.md. Eighteen focused cleanup
+not the provider defect. Original privileged reads complete19/19 successfully
+over10831.262seconds, with no Global Administrator observed; the final exact
+principal GA/PRA check follows the remaining lookup controls. Exact
+action/requests are in DEPLOY.md. Eighteen focused cleanup
 checks and21greenfield checks pass; all three builds pass, solution
 zero warnings/errors. No full suites or new latency probes are run.
 The isolated hosted tool's existing NU1603 warning, Bicep's existing

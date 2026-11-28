@@ -168,6 +168,17 @@ parent purge; old project/account managed principals record removal.
 This is recorded operation evidence, not current directory-object absence.
 Neither an undeleted per-agent application nor an unremoved observed
 principal is established as the namespace cause.
+The original privileged read window completes19/19 successful requests
+from13:49:05.598 to16:49:36.859UTC,10831.262seconds, without observing Global
+Administrator. The final exact-principal GA/PRA query follows the remaining
+original A/Q lookup controls. The separate fresh consent refusal remains;
+no writes are repeated merely because a read succeeded.
+A's original deadline completes at16:54:27.544UTC after10801.987seconds:
+89 actual v1 samples,88 Project-not-found and one expired-token401.
+The renewal gap remains explicit; no91/91 denominator is invented.
+Its first primary creation on this current incarnation, after the entire
+original window, still returns404. Q's original window remains unchanged
+until its own deadline.
 
 The [sanitised machine evidence](../gates/g8-proof-4-evidence.json)
 retains each request, outcome, duration and observed identity change.

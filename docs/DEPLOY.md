@@ -18,8 +18,10 @@ Actual portal consent returned403 `Authorization_RequestDenied` at
 `bedbc1ba-13c5-4c61-ad2a-b2f54914761e`, `Insufficient privileges to complete
 the operation.` The app registration itself exists; rerun the idempotent
 hook, do not create a replacement app or broaden the Azure CLI scopes.
-The unattended run polls the privileged read every ten minutes for three
-hours before recording an unresolved human gate. Completed zavaw3
+The original ten-minute privileged window completes19/19 successful reads
+over10831.262seconds, without observing Global Administrator. The final
+exact-principal GA/PRA check follows the remaining lookup controls; no
+consent writes are repeated while authority is absent. Completed zavaw3
 consents/catalogue/admin-sign-in gates are not reopened.
 
 ```powershell
@@ -95,6 +97,10 @@ targets: three agent-associated principals/two applications record
 hard-delete before parent purge, and both managed principals record removal.
 This is not complete current related-object absence. Do not add directory
 management grants or Standard/BYO storage as an unverified Basic repair.
+A's original three-hour window completes10801.987seconds with89 actual
+v1 reads:88 Project-not-found and one expired-token401, gap retained.
+First primary creation after that complete window also404. Q continues
+to its original deadline; do not replace missing samples with91/91 claims.
 
 The cleanup hook now requires the exact requested-agent absence response;
 workspace/project/subdomain404s refuse teardown. Eighteen targeted checks
