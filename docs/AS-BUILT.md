@@ -10,6 +10,11 @@ This rules out hosted execution as a necessary trigger, not a particular
 backend cache implementation. No safe repair or shipped-path change is
 established; full zavag9 cycles remain0/2. New iterations are in
 `gates/g8-proof-4-attempt2-evidence.json`.
+Both cross-name controls fail; a fresh account/fresh unequal-subdomain
+positive control succeeds in31.561s. Unequal names are therefore valid,
+but changing one alias is not a measured recovery. All four owned new
+groups/five scoped deleted-account names are absent. No supported Basic
+namespace reset or internal implementation cause is established.
 
 Current lifecycle/native guards target only fresh zavag9/westus3 and its
 exact group/subscription. Protected deployments are untouched. Hosted

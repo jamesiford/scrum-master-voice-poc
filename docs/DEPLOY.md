@@ -19,6 +19,14 @@ The [attempt2 ledger](gates/g8-proof-4-attempt2-evidence.json) records new
 iterations separately; no exhausted waits or consent probes are replayed.
 Custom-subdomain controls are diagnostic, never an endpoint-rotation fix:
 the documented subdomain cannot change on a live account.
+Both cross-name controls fail, while a fresh unequal-name positive control
+creates/reads200 in31.561s. This validates the control configuration but
+does not expose a safe reset for the reused aliases. All four new owned
+scratch groups/five scoped deleted-account names are absent. The repair
+and full proof remain incomplete0/2; no unsupported Basic reset, BYO
+substitution or full-cycle retry is performed. A continuation requires a
+new supported same-input repair, then the exact consent authority below;
+the completed SDK, wait, alias and privilege probes must not be replayed.
 
 **G8-DEPLOYER-AUTHORITY, Global Administrator or Privileged Role Administrator:**
 activate the signed-in deployment account's authorised directory role for

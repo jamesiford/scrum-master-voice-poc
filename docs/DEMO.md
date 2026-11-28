@@ -6,6 +6,9 @@ Attempt2's prompt-only reproduction and different-resource-group control
 still fail after account recreation. They do not supply a runnable zavag9
 demo or justify changing names/endpoints between takes. No presenter
 action, protected deployment or default adapter changes.
+The fresh unequal-name positive control works, but both reused-alias
+controls fail. Scratch cleanup is complete; the safe repair and full proof
+remain incomplete. Do not present this causal evidence as a G8 pass.
 
 Fresh zavag9 is not yet a proven demo deployment: full empty cycles0/2.
 Do not substitute alternate Foundry hostnames, rotate names, bypass

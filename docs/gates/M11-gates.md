@@ -17,14 +17,19 @@ native non-recording and false optimisation remain unchanged.
 | Third incarnation disposal |79.280s; both exact owned scratch groups and recorded deleted-account names absent |
 | Reused account name, fresh advertised custom subdomain | POST404/read404,18.125s; exact purge83.366s |
 | Fresh account name, reused advertised custom subdomain | POST404/read404,21.414s; exact purge81.414s; third owned group/two recorded deleted-account names absent |
-| Resource Health | Unknown3/3, not proof of availability or application readiness |
+| Fresh account and fresh unequal advertised custom subdomain | Positive control POST200/read200,31.561s; exact teardown/purge87.570s |
+| Final attempt2 scratch footprint | Four unique owned groups/five scoped deleted-account names absent; no directory-cascade claim |
+| Resource Health | Unknown6/6, not proof of availability or application readiness |
 
 The failure reproduces without a hosted container, hosted SDK or image
 pull. Reusing the same full ARM ID is not necessary for the immediate404.
 This narrows the service namespace boundary but does not identify an
 internal implementation or a safe same-input hook repair.
-The cross-name controls need a fresh unequal-name positive control before
-attributing a fault to either name; both failures alone are not a diagnosis.
+The successful fresh unequal-name positive control rules out unequal names
+alone as the explanation for both cross-name failures. Changing only one
+alias is insufficient in these immediate controls; no specific backend key,
+cache or tombstone implementation is proved. All six incarnations have
+one actual creation/read pair; no new persistence windows or SDK retries.
 The orthogonal account-name/custom-subdomain control is recorded in the
 [new iteration ledger](g8-proof-4-attempt2-evidence.json); changed domains
 are never G8 cycle credit or a shipped workaround. The attempt1 ledger and
@@ -34,6 +39,14 @@ or protected-environment latency reruns. Added fixed costUSD0/hour,
 actual GlobalStandard capacity1/token-priced model, inference0/hosted0.
 Fresh consent authority remains the separately documented human gate;
 no consent or privilege read loop is repeated.
+The bounded attempt2 investigation is complete, but the safe repair and
+two identical-input zavag9 cycles remain incomplete0/2. No exposed,
+documented Basic namespace reset is established; Standard/BYO host
+recovery is not silently substituted. Two corrected local harness defects
+are retained separately from platform outcomes. No hook repair is shipped.
+The complete attempt2 ledger contains193 requests/39 events, six actual
+creation/read pairs and all cleanup iterations; final owned absence is
+18:19:47UTC. Attempt1's1719-request ledger is retained, not recollected.
 
 | Minimal control | Measured boundary / current outcome |
 | --- | --- |

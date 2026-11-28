@@ -35,9 +35,17 @@ Reused account name/fresh advertised subdomain returns creation/read404
 in18.125seconds; fresh account name/reused advertised subdomain also
 returns creation/read404 in21.414seconds. Their purges take83.366/81.414seconds
 and the exact owned third group/two recorded deleted-account names are absent.
-These two negative outcomes alone cannot attribute the fault to either name:
-a fresh account/fresh unequal-subdomain positive control must validate
-that this configuration itself can reach Agents before drawing that inference.
+The fresh account/fresh unequal-subdomain positive control succeeds:
+creation/read200 in31.561seconds, then exact teardown/purge87.570seconds.
+Thus unequal names themselves are a working configuration, not the
+explanation for both cross-name failures. Neither changing only the
+account name nor changing only its endpoint alias establishes recovery.
+This narrows the retained namespace association to reused account/endpoint
+aliases across incarnations, but does not prove one specific backend key,
+cache, tombstone or directory mechanism. Each incarnation has one actual
+creation/read pair; the new failures are immediate, not new long-window
+persistence measurements. Four unique owned groups and five scoped
+deleted-account names are absent after the experiments.
 [Current custom-subdomain guidance](https://learn.microsoft.com/azure/ai-services/cognitive-services-custom-subdomains)
 says the subdomain is immutable after creation. Any changed-domain result
 is diagnostic only: rotating endpoints or resource names between G8 cycles
@@ -52,6 +60,19 @@ or protected-environment latency probes are rerun. Token-priced capacity1,
 S0 accounts/projects and resource groups add USD0/hour fixed; inference0
 and hosted sessions0. Existing portal chunk-size advice remains visible.
 No shipped runtime, infrastructure, roles, consent or defaults change.
+
+All new bounded hypotheses and their positive control are complete.
+G8 remains failed0/2 and the repair/full proof portion remains incomplete.
+Current capability-host documentation describes project hosts with BYO
+Cosmos DB, storage and search connections; it does not establish a Basic
+namespace-reset operation. No missing connections, unsupported reset,
+retained parent, alias rotation or extra infrastructure is invented.
+Consequently no hook repair is shipped and no zavag9 full cycle is attempted.
+The separate exact consent-authority human action remains in DEPLOY.md.
+Two private harness defects are corrected before the relevant account
+creation: malformed read-only preflight400, and a single-element allowlist
+guard failure followed by disposal of its empty group. Both remain in the
+ledger/limitations, not classified as platform failures.
 
 ## Scope and established evidence
 

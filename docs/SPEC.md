@@ -14,6 +14,10 @@ hosted execution. Changing only the resource group/full ARM ID does not
 repair it. This is causal discrimination, not full-cycle credit, a new
 adapter or an implementation diagnosis. Required full cycles remain0/2;
 see ADR0047 and `gates/g8-proof-4-attempt2-evidence.json`.
+The two cross-name controls fail and their fresh unequal-name positive
+control succeeds31.561s; no specific cache/key or Basic reset is proved.
+The bounded investigation finishes without a shipped repair or full-cycle
+credit, and all four new owned scratch groups are disposed.
 
 **Current fourth G8 investigation (ADR0047):** fresh zavag9/westus3 only,
 never protected zavaw3/mcm or eastus2. Two successful FULL empty up/verify
