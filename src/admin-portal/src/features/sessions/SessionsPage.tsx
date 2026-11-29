@@ -193,19 +193,21 @@ export function SessionsPage({ initialTab }: { initialTab?: SessionTab }) {
               (session?.preBrief ? (
                 <PreBriefView brief={session.preBrief} />
               ) : (
-                <EmptyState title="No pre-brief" hint="This session has no pre-brief." />
+                session && <EmptyState title="No pre-brief" hint="This session has no pre-brief." />
               ))}
             {active === 'live' && (
               <LivePanel key={selected} sessionId={selected} view="live" onChanged={refresh} />
             )}
             {active === 'recap' &&
-              (session && session.status !== 'Prepared' ? (
+              (session?.status && session.status !== 'Prepared' ? (
                 <SessionTimeline session={session} />
               ) : (
-                <EmptyState
-                  title="Nothing recorded yet"
-                  hint="The recap and timeline appear once the standup has run."
-                />
+                session && (
+                  <EmptyState
+                    title="Nothing recorded yet"
+                    hint="The recap and timeline appear once the standup has run."
+                  />
+                )
               ))}
             {active === 'latency' && (
               <LivePanel key={selected} sessionId={selected} view="latency" onChanged={refresh} />
