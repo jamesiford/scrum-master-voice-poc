@@ -322,5 +322,8 @@ public sealed partial class ScrumAgent : AgentApplication
     {
         var reference = turnContext.Activity.GetConversationReference();
         await _conversations.SaveAsync(reference.Conversation.Id, ProtocolJsonSerializer.ToJson(reference), ct);
+        await using var scope = _scopes.CreateAsyncScope();
+        scope.ServiceProvider.GetRequiredService<ILogger<ScrumAgent>>()
+            .LogInformation("Remembered Teams conversation {ConversationId} ({ConversationType}) for card delivery", reference.Conversation.Id, reference.Conversation.ConversationType);
     }
 }
