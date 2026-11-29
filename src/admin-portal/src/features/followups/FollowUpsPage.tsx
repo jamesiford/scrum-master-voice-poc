@@ -71,7 +71,7 @@ export function FollowUpsPage() {
           />
         }
       />
-      <div className="grid gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <Card>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SignedInAs />
@@ -107,7 +107,7 @@ export function FollowUpsPage() {
           </Button>
         </div>
         {showCards && (
-          <div className="grid gap-3">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
             <QueryStatus loading={cards.loading} error={cards.error} />
             {cards.data?.map((c) => (
               <Card

@@ -89,7 +89,7 @@ export function SessionsPage() {
           </>
         }
       />
-      <div className="grid gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <QueryStatus
           loading={prepare.busy || start.busy || sessions.loading}
           error={prepare.error ?? start.error ?? sessions.error}
