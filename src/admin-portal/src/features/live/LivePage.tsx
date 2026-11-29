@@ -98,7 +98,7 @@ export function LivePage() {
           </>
         }
       />
-      <div className="grid gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <DemoReseedPanel
           onCompleted={() => {
             setSessionId(null);
