@@ -571,7 +571,7 @@ Catalogue upload/RSC and a real meeting are still required to verify delivery.
   Copilot reads, not scheduled voice reads. Native acceptance remains open.
 
 ## 6. Portal
-Overview, Sessions (with pre-brief and timeline), Live console, Follow-ups, Reports, Planning, Retrospective, Story Writer, Models and email, Schedule, Prompts, Team, Roster. Light and dark themes, responsive.
+Overview; Standups (one page, tabs: Pre-brief, Live, Recap and timeline, Latency; Demo tools below); Follow-ups (tabs: Needs a decision, History, Card outbox); Audit chain; Reports; Planning; Retrospective; Story Writer; Schedule; Prompts; Team (tabs: Settings, Roster, Access); Models and email; and for Admins Fleet and Teams (tabs: Teams, Onboard a team). The old #/live, #/roster and #/onboarding links still open the matching tab. The sidebar stays fixed while the page scrolls. Light and dark themes, responsive.
 
 M11 adds team switching, fleet/registry/onboarding and membership management.
 Film product surfaces are now implemented above (ADR0036/0037), rather than

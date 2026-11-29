@@ -9,7 +9,9 @@ import { Card } from '../../ui/Card';
 import { Field, Input, Textarea } from '../../ui/Form';
 import { PageHeader } from '../../ui/PageHeader';
 import { QueryStatus } from '../QueryStatus';
+import { Tabs } from '../../ui/Tabs';
 import { MembershipsCard } from '../admin/MembershipsCard';
+import { RosterPanel } from '../roster/RosterPage';
 
 function toInput(team: Team): TeamSettingsInput {
   return {
@@ -102,25 +104,43 @@ function TeamForm({ team, onSaved }: { team: Team; onSaved: () => void }) {
   );
 }
 
+export type TeamTab = 'settings' | 'roster' | 'access';
+
 /**
- * Team settings page (SPEC 13).
+ * Team page (SPEC 13): settings, the roster and who may operate the team, one tab each.
+ * @param props - The tab to open first (the old Roster link opens the Roster tab).
  * @returns The page.
  */
-export function TeamPage() {
+export function TeamPage({ initialTab = 'settings' }: { initialTab?: TeamTab }) {
   const teamId = useTeamId();
+  const [tab, setTab] = useState<TeamTab>(initialTab);
   const team = useApiQuery((signal) => getTeam(teamId, signal), teamId);
   return (
     <>
       <PageHeader
         title="Team"
-        description="Azure DevOps location, standup timing and the thresholds that decide what gets flagged."
+        description="Azure DevOps location, standup timing, the people the agent calls on and who may operate the team."
       />
       <QueryStatus loading={team.loading} error={team.error} />
       {team.data && (
-        <div className="grid gap-6">
-          <TeamForm key={JSON.stringify(team.data)} team={team.data} onSaved={team.reload} />
-          <MembershipsCard teamId={teamId} hasGroup={Boolean(team.data.entraGroupId)} />
-        </div>
+        <Tabs
+          label="Team views"
+          value={tab}
+          onChange={(id) => setTab(id as TeamTab)}
+          tabs={[
+            { id: 'settings', label: 'Settings' },
+            { id: 'roster', label: 'Roster' },
+            { id: 'access', label: 'Access' },
+          ]}
+        >
+          {tab === 'settings' && (
+            <TeamForm key={JSON.stringify(team.data)} team={team.data} onSaved={team.reload} />
+          )}
+          {tab === 'roster' && <RosterPanel />}
+          {tab === 'access' && (
+            <MembershipsCard teamId={teamId} hasGroup={Boolean(team.data.entraGroupId)} />
+          )}
+        </Tabs>
       )}
     </>
   );

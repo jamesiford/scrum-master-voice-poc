@@ -17,7 +17,6 @@ import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Alert } from '../../ui/Feedback';
 import { Field, Input, Select } from '../../ui/Form';
-import { PageHeader } from '../../ui/PageHeader';
 import { cx } from '../../ui/cx';
 import { ConnectionReportView } from './ConnectionReportView';
 
@@ -121,10 +120,9 @@ export function OnboardingWizard() {
 
   return (
     <>
-      <PageHeader
-        title="Onboard a team"
-        description="Seven short steps. The team is a draft until the last one, so nothing runs by accident."
-      />
+      <p className="mb-4 max-w-2xl text-sm text-muted">
+        Seven short steps. The team is a draft until the last one, so nothing runs by accident.
+      </p>
       <ol className="mb-6 flex flex-wrap gap-2" aria-label="Steps">
         {steps.map((s, i) => (
           <li
