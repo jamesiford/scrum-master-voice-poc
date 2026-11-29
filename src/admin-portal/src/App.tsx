@@ -197,10 +197,10 @@ export function App() {
   const { page, go } = useRoute();
   const [open, setOpen] = useState(false);
   return (
-    <div className="flex min-h-full">
+    <div className="flex h-full overflow-hidden">
       <aside
         className={cx(
-          'fixed inset-y-0 left-0 z-30 w-64 shrink-0 overflow-y-auto [scrollbar-width:thin] border-r border-line bg-surface transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-30 w-64 shrink-0 overflow-y-auto [scrollbar-width:thin] border-r border-line bg-surface transition-transform lg:static lg:h-full lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -222,8 +222,8 @@ export function App() {
           onClick={() => setOpen(false)}
         />
       )}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-line bg-surface/80 px-4 backdrop-blur lg:px-8">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <header className="z-10 flex h-16 shrink-0 items-center justify-between border-b border-line bg-surface/80 px-4 backdrop-blur lg:px-8">
           <button
             aria-label="Open menu"
             className="rounded-lg p-2 text-muted hover:bg-subtle lg:hidden"
@@ -235,9 +235,11 @@ export function App() {
             <HealthBadge />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 lg:px-8">
-          <Page page={page} go={go} />
-        </main>
+        <div className="min-h-0 flex-1 overflow-y-auto" id="main-scroll">
+          <main className="mx-auto w-full max-w-7xl px-4 py-8 lg:px-8">
+            <Page page={page} go={go} />
+          </main>
+        </div>
       </div>
     </div>
   );
