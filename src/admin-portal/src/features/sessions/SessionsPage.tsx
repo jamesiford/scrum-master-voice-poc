@@ -7,9 +7,8 @@ import { useApiQuery } from '../../hooks/useApiQuery';
 import { Badge, type Tone } from '../../ui/Badge';
 import { Button } from '../../ui/Button';
 import { EmptyState } from '../../ui/Feedback';
-import { Field, Input } from '../../ui/Form';
+import { Field, Input, Select } from '../../ui/Form';
 import { PageHeader } from '../../ui/PageHeader';
-import { Table } from '../../ui/Table';
 import { Tabs } from '../../ui/Tabs';
 import { DemoReseedPanel } from '../demo/DemoReseedPanel';
 import { LivePanel } from '../live/LivePanel';
@@ -22,7 +21,6 @@ const ceremonyLabel: Record<string, string> = {
   DailyScrum: 'Daily scrum',
   Retrospective: 'Retrospective',
 };
-const visibleSessions = 4;
 
 export type SessionTab = 'prebrief' | 'live' | 'recap' | 'latency';
 
@@ -41,7 +39,6 @@ export function SessionsPage({ initialTab }: { initialTab?: SessionTab }) {
   const teamId = useTeamId();
   const [selected, setSelected] = useState<string | null>(null);
   const [tab, setTab] = useState<SessionTab | null>(initialTab ?? null);
-  const [showAll, setShowAll] = useState(false);
   const [minutes, setMinutes] = useState(15);
   const sessions = useApiQuery((signal) => listSessions(teamId, signal), teamId);
   const detail = useApiQuery((signal) => getSession(selected ?? '', signal), selected);
@@ -86,8 +83,8 @@ export function SessionsPage({ initialTab }: { initialTab?: SessionTab }) {
   };
 
   const session = detail.data;
+  const current = ordered.find((s) => s.id === selected);
   const active = tab ?? defaultTab(session?.status);
-  const rows = showAll ? ordered : ordered.slice(0, visibleSessions);
 
   return (
     <>
@@ -139,55 +136,39 @@ export function SessionsPage({ initialTab }: { initialTab?: SessionTab }) {
           />
         )}
         {ordered.length > 0 && (
-          <div className="grid gap-2">
-            <Table
-              label="Sessions"
-              headings={['Prepared', 'Ceremony', 'Status', 'Flagged items', '']}
-            >
-              {rows.map((s) => (
-                <tr
-                  key={s.id}
-                  aria-selected={s.id === selected}
-                  className={s.id === selected ? 'bg-brand-soft/40' : 'hover:bg-subtle/50'}
-                >
-                  <td className="px-4 py-3">{new Date(s.createdAt).toLocaleString()}</td>
-                  <td className="px-4 py-3">{ceremonyLabel[s.kind] ?? s.kind}</td>
-                  <td className="px-4 py-3">
-                    <Badge tone={statusTone[s.status] ?? 'neutral'} dot>
-                      {s.status}
-                    </Badge>
-                  </td>
-                  <td className="px-4 py-3">{s.flaggedItems}</td>
-                  <td className="px-4 py-3">
-                    <div className="flex justify-end gap-2">
-                      <Button
-                        size="sm"
-                        variant={s.id === selected ? 'primary' : 'secondary'}
-                        onClick={() => select(s.id)}
-                      >
-                        View
-                      </Button>
-                      {s.status === 'Prepared' && (
-                        <Button
-                          size="sm"
-                          icon={<Play className="size-3.5" />}
-                          disabled={start.busy}
-                          onClick={() => void onStart(s.id, s.kind)}
-                        >
-                          Simulated Room
-                        </Button>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </Table>
-            {ordered.length > visibleSessions && (
-              <div>
-                <Button size="sm" variant="ghost" onClick={() => setShowAll((v) => !v)}>
-                  {showAll ? 'Show the latest only' : `Show all ${ordered.length} sessions`}
-                </Button>
-              </div>
+          <div className="flex flex-wrap items-end gap-4 rounded-xl border border-line bg-surface px-5 py-4 shadow-card">
+            <Field label="Session" className="min-w-72 flex-1">
+              <Select
+                value={selected ?? ''}
+                onChange={(e) => select(e.target.value)}
+                aria-label="Session"
+              >
+                {ordered.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {new Date(s.createdAt).toLocaleString()} · {ceremonyLabel[s.kind] ?? s.kind} ·{' '}
+                    {s.status}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            {current && (
+              <>
+                <Badge tone={statusTone[current.status] ?? 'neutral'} dot>
+                  {current.status}
+                </Badge>
+                <span className="pb-2 text-sm text-muted">
+                  {current.flaggedItems} flagged items
+                </span>
+                {current.status === 'Prepared' && (
+                  <Button
+                    icon={<Play className="size-4" />}
+                    disabled={start.busy}
+                    onClick={() => void onStart(current.id, current.kind)}
+                  >
+                    Simulated Room
+                  </Button>
+                )}
+              </>
             )}
           </div>
         )}

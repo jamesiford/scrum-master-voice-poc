@@ -155,9 +155,9 @@ function Nav({ page, go, onPick }: { page: PageId; go: (p: PageId) => void; onPi
   const { isAdmin } = useTeams();
   const shown = isAdmin ? [...groups, adminGroup] : groups;
   return (
-    <nav aria-label="Main" className="flex flex-col gap-6 px-3 py-4">
+    <nav aria-label="Main" className="flex flex-col gap-4 px-3 py-3">
       {shown.map((g) => (
-        <div key={g.title || 'top'} className="grid gap-1">
+        <div key={g.title || 'top'} className="grid gap-0.5">
           {g.title && (
             <p className="px-3 pb-1 text-xs font-medium uppercase tracking-wide text-muted">
               {g.title}
@@ -173,7 +173,7 @@ function Nav({ page, go, onPick }: { page: PageId; go: (p: PageId) => void; onPi
                 onPick();
               }}
               className={cx(
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition',
+                'flex items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-medium transition',
                 (navParent[page] ?? page) === id
                   ? 'bg-brand-soft text-brand'
                   : 'text-muted hover:bg-subtle hover:text-ink',
@@ -200,7 +200,7 @@ export function App() {
     <div className="flex min-h-full">
       <aside
         className={cx(
-          'fixed inset-y-0 left-0 z-30 w-64 shrink-0 overflow-y-auto border-r border-line bg-surface transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-30 w-64 shrink-0 overflow-y-auto [scrollbar-width:thin] border-r border-line bg-surface transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >

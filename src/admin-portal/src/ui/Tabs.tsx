@@ -47,11 +47,7 @@ export function Tabs({
   };
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-      <div
-        role="tablist"
-        aria-label={label}
-        className="flex gap-1 overflow-x-auto border-b border-line"
-      >
+      <div role="tablist" aria-label={label} className="flex flex-wrap gap-1 border-b border-line">
         {tabs.map((t, i) => {
           const selected = t.id === value;
           return (
