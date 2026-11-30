@@ -69,11 +69,7 @@ public sealed class VoiceGateway(
     private string? _directive;
     private string? _deferNotes;
     private string? _speechSpeaker;
-    private string? _lastActiveId;
-    private DateTimeOffset _lastActiveAt;
-    private DateTimeOffset _lastActiveTrueAt;
-    private bool _inSpeech;
-    private bool _speechFromEvent;
+    private readonly UtteranceSpeakers _talkers = new();
     private readonly Dictionary<string, int?> _pendingItem = [];
     private readonly List<string> _offTopic = [];
     private readonly List<string> _parking = [];
@@ -459,27 +455,14 @@ public sealed class VoiceGateway(
             case "speaking":
                 var talker = Str(json, "memberId") ?? string.Empty;
                 var talking = Bool(json, "active");
-                if (talking)
-                {
-                    _lastActiveId = talker;
-                    _lastActiveTrueAt = clock.UtcNow;
-                }
 
-                _lastActiveAt = clock.UtcNow;
-
-                // Voice activity usually starts before Teams reports who is talking, so the utterance was first credited to the person whose
-                // turn it is. When the roster event lands mid-utterance, move the utterance to the real talker so a side discussion counts
-                // as off-topic talk (and can be parked) instead of as the holder's own update.
-                if (talking && _inSpeech && !_speechFromEvent && talker.Length > 0 && _speechSpeaker is { } credited && credited != talker)
+                // Voice activity usually starts before Teams says who is talking, so the segment was first credited to the member whose turn it
+                // is. Move it to the real talker so a side discussion counts as off-topic talk (and can be parked) instead of as the holder's.
+                if (_talkers.Report(talker, talking, clock.UtcNow) is { InProgress: true } correction)
                 {
-                    await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(credited), false, clock.UtcNow)));
-                    _speechSpeaker = talker;
-                    _bargeSpeaker = talker;
-                }
-
-                if (talking && _inSpeech && talker.Length > 0)
-                {
-                    _speechFromEvent = true;
+                    await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(correction.From), false, clock.UtcNow)));
+                    _speechSpeaker = correction.To;
+                    _bargeSpeaker = correction.To;
                 }
 
                 await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(talker), talking, clock.UtcNow)));
@@ -576,16 +559,14 @@ public sealed class VoiceGateway(
         {
             case UserSpeechStarted:
                 _speechStartedAt = clock.UtcNow;
-                _speechSpeaker = ResolveSpeaker();
-                _speechFromEvent = _lastActiveId is not null && clock.UtcNow - _lastActiveAt < TimeSpan.FromSeconds(2);
-                _inSpeech = true;
+                _speechSpeaker = _talkers.Begin(clock.UtcNow, FallbackSpeaker());
                 _bargeSpeaker = _speechSpeaker;
                 _bargeCheckAt = _floor.AgentHasFloor && _audioStarted ? clock.UtcNow.AddMilliseconds(options.Value.BargeInMs) : null;
                 _bargeSustainedAt = _bargeCheckAt is null ? null : clock.UtcNow.AddMilliseconds(options.Value.SustainedBargeInMs);
                 await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(_speechSpeaker), true, clock.UtcNow)));
                 break;
             case UserSpeechStopped:
-                _inSpeech = false;
+                _talkers.End(clock.UtcNow);
                 _bargeCheckAt = null;
                 _bargeSustainedAt = null;
                 _lastHumanEnd = clock.UtcNow;
@@ -596,16 +577,11 @@ public sealed class VoiceGateway(
             case UserTranscript t:
                 _pendingTranscripts = Math.Max(0, _pendingTranscripts - 1);
                 _turnTranscriptMs = (int)Math.Max(0, (clock.UtcNow - _lastStoppedAt).TotalMilliseconds);
+                var transcriptSpeaker = _talkers.Take(clock.UtcNow, FallbackSpeaker());
                 if (!string.IsNullOrWhiteSpace(t.Text))
                 {
                     var started = _speechStartedAt ?? clock.UtcNow.AddSeconds(-2);
-                    var speaker = _speechSpeaker ?? ResolveSpeaker();
-                    if (!_speechFromEvent && _lastActiveId is not null && _lastActiveTrueAt >= started.AddSeconds(-2))
-                    {
-                        speaker = _lastActiveId;
-                    }
-
-                    await OnUtteranceAsync(speaker, t.Text.Trim(), (int)(clock.UtcNow - started).TotalMilliseconds, fromCast: false);
+                    await OnUtteranceAsync(transcriptSpeaker, t.Text.Trim(), (int)(clock.UtcNow - started).TotalMilliseconds, fromCast: false);
                 }
 
                 break;
@@ -976,17 +952,9 @@ public sealed class VoiceGateway(
     private string Attribute(string memberId) =>
         _proxy.FirstOrDefault(p => p.Value == memberId && p.Key == _floor.CurrentMemberId).Key ?? memberId;
 
-    // In Teams the mixed audio has no speaker, so the member whose "speaking" event is live (or was a moment ago) is the speaker.
-    // Without one, the person whose turn it is is the best guess; the Simulated Room has an explicit presenter.
-    private string ResolveSpeaker()
-    {
-        if (_lastActiveId is not null && clock.UtcNow - _lastActiveAt < TimeSpan.FromSeconds(2))
-        {
-            return _lastActiveId;
-        }
-
-        return _session.Mode == "acs" ? _floor.CurrentMemberId ?? _presenter : _presenter;
-    }
+    // In Teams the mixed audio has no speaker, so a segment is credited to the talker the roster named (see UtteranceSpeakers). Without one, the
+    // person whose turn it is is the best guess; the Simulated Room has an explicit presenter.
+    private string FallbackSpeaker() => _session.Mode == "acs" ? _floor.CurrentMemberId ?? _presenter : _presenter;
 
     private MemberBrief? MemberOf(string memberId) => _session.PreBrief?.Members.FirstOrDefault(m => m.MemberId == memberId);
 
