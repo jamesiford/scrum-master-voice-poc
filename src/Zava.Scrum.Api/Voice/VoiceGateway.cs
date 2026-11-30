@@ -71,9 +71,6 @@ public sealed class VoiceGateway(
     private string? _speechSpeaker;
     private string? _lastActiveId;
     private DateTimeOffset _lastActiveAt;
-    private DateTimeOffset _lastActiveTrueAt;
-    private bool _inSpeech;
-    private bool _speechFromEvent;
     private readonly Dictionary<string, int?> _pendingItem = [];
     private readonly List<string> _offTopic = [];
     private readonly List<string> _parking = [];
@@ -458,31 +455,13 @@ public sealed class VoiceGateway(
                 break;
             case "speaking":
                 var talker = Str(json, "memberId") ?? string.Empty;
-                var talking = Bool(json, "active");
-                if (talking)
+                if (Bool(json, "active"))
                 {
                     _lastActiveId = talker;
-                    _lastActiveTrueAt = clock.UtcNow;
                 }
 
                 _lastActiveAt = clock.UtcNow;
-
-                // Voice activity usually starts before Teams reports who is talking, so the utterance was first credited to the person whose
-                // turn it is. When the roster event lands mid-utterance, move the utterance to the real talker so a side discussion counts
-                // as off-topic talk (and can be parked) instead of as the holder's own update.
-                if (talking && _inSpeech && !_speechFromEvent && talker.Length > 0 && _speechSpeaker is { } credited && credited != talker)
-                {
-                    await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(credited), false, clock.UtcNow)));
-                    _speechSpeaker = talker;
-                    _bargeSpeaker = talker;
-                }
-
-                if (talking && _inSpeech && talker.Length > 0)
-                {
-                    _speechFromEvent = true;
-                }
-
-                await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(talker), talking, clock.UtcNow)));
+                await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(talker), Bool(json, "active"), clock.UtcNow)));
                 break;
             case "utterance":
                 await OnUtteranceAsync(Str(json, "memberId") ?? string.Empty, Str(json, "text") ?? string.Empty, Int(json, "durationMs"), fromCast: true);
@@ -577,15 +556,12 @@ public sealed class VoiceGateway(
             case UserSpeechStarted:
                 _speechStartedAt = clock.UtcNow;
                 _speechSpeaker = ResolveSpeaker();
-                _speechFromEvent = _lastActiveId is not null && clock.UtcNow - _lastActiveAt < TimeSpan.FromSeconds(2);
-                _inSpeech = true;
                 _bargeSpeaker = _speechSpeaker;
                 _bargeCheckAt = _floor.AgentHasFloor && _audioStarted ? clock.UtcNow.AddMilliseconds(options.Value.BargeInMs) : null;
                 _bargeSustainedAt = _bargeCheckAt is null ? null : clock.UtcNow.AddMilliseconds(options.Value.SustainedBargeInMs);
                 await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(_speechSpeaker), true, clock.UtcNow)));
                 break;
             case UserSpeechStopped:
-                _inSpeech = false;
                 _bargeCheckAt = null;
                 _bargeSustainedAt = null;
                 _lastHumanEnd = clock.UtcNow;
@@ -599,13 +575,7 @@ public sealed class VoiceGateway(
                 if (!string.IsNullOrWhiteSpace(t.Text))
                 {
                     var started = _speechStartedAt ?? clock.UtcNow.AddSeconds(-2);
-                    var speaker = _speechSpeaker ?? ResolveSpeaker();
-                    if (!_speechFromEvent && _lastActiveId is not null && _lastActiveTrueAt >= started.AddSeconds(-2))
-                    {
-                        speaker = _lastActiveId;
-                    }
-
-                    await OnUtteranceAsync(speaker, t.Text.Trim(), (int)(clock.UtcNow - started).TotalMilliseconds, fromCast: false);
+                    await OnUtteranceAsync(_speechSpeaker ?? ResolveSpeaker(), t.Text.Trim(), (int)(clock.UtcNow - started).TotalMilliseconds, fromCast: false);
                 }
 
                 break;
