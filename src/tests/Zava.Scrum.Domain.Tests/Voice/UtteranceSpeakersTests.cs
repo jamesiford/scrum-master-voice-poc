@@ -40,6 +40,28 @@ public sealed class UtteranceSpeakersTests
     }
 
     [Fact]
+    public void Report_LongSegmentStillOpen_IsCorrectedWhenTeamsReportsTheTalkerLate()
+    {
+        var speakers = new UtteranceSpeakers();
+        speakers.Begin(At(0), "m-maya");
+
+        var correction = speakers.Report("m-daniel", true, At(6));
+
+        Assert.Equal(new SpeakerCorrection("m-maya", "m-daniel", InProgress: true), correction);
+    }
+
+    [Fact]
+    public void Report_LongAfterTheSegmentEnded_LeavesItAlone()
+    {
+        var speakers = new UtteranceSpeakers();
+        speakers.Begin(At(0), "m-maya");
+        speakers.End(At(2));
+
+        Assert.Null(speakers.Report("m-daniel", true, At(5)));
+        Assert.Equal("m-maya", speakers.Take(At(6), "m-maya"));
+    }
+
+    [Fact]
     public void Report_AfterSegmentEnded_CorrectsTheRecordButNotTheFloor()
     {
         var speakers = new UtteranceSpeakers();
@@ -49,16 +71,6 @@ public sealed class UtteranceSpeakersTests
         var correction = speakers.Report("m-daniel", true, At(2));
 
         Assert.Equal(new SpeakerCorrection("m-maya", "m-daniel", InProgress: false), correction);
-    }
-
-    [Fact]
-    public void Report_TooLateForTheSegment_LeavesItAlone()
-    {
-        var speakers = new UtteranceSpeakers();
-        speakers.Begin(At(0), "m-maya");
-
-        Assert.Null(speakers.Report("m-daniel", true, At(5)));
-        Assert.Equal("m-maya", speakers.Take(At(6), "m-maya"));
     }
 
     [Fact]

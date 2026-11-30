@@ -9,15 +9,17 @@ public sealed record SpeakerCorrection(string From, string To, bool InProgress);
 /// <summary>
 /// Credits each voice-activity segment to a talker. In Teams the mixed audio carries no speaker, and voice activity starts before the
 /// roster says who is talking, so a segment is first credited to the best guess and corrected when the roster event arrives.
-/// Transcripts arrive in segment order, so each one takes the oldest uncollected segment.
+/// A segment can be corrected while it is still being spoken and for a short grace period after it ends, because Teams reports the
+/// talker late when the previous talker was still the dominant speaker. Transcripts arrive in segment order, so each one takes the
+/// oldest uncollected segment.
 /// </summary>
 /// <param name="lookback">How long a roster event keeps naming the talker.</param>
-/// <param name="correctionWindow">How long after a segment began a roster event may still correct it.</param>
+/// <param name="correctionGrace">How long after a segment ended a roster event may still correct it.</param>
 /// <param name="expiry">How long a segment waits for its transcript before it is dropped.</param>
-public sealed class UtteranceSpeakers(TimeSpan? lookback = null, TimeSpan? correctionWindow = null, TimeSpan? expiry = null)
+public sealed class UtteranceSpeakers(TimeSpan? lookback = null, TimeSpan? correctionGrace = null, TimeSpan? expiry = null)
 {
     private readonly TimeSpan _lookback = lookback ?? TimeSpan.FromSeconds(2);
-    private readonly TimeSpan _correctionWindow = correctionWindow ?? TimeSpan.FromSeconds(4);
+    private readonly TimeSpan _correctionGrace = correctionGrace ?? TimeSpan.FromSeconds(2);
     private readonly TimeSpan _expiry = expiry ?? TimeSpan.FromSeconds(30);
     private readonly List<Segment> _segments = [];
     private string? _lastActiveId;
@@ -45,7 +47,7 @@ public sealed class UtteranceSpeakers(TimeSpan? lookback = null, TimeSpan? corre
         }
 
         _lastActiveId = memberId;
-        if (_segments.Count == 0 || _segments[^1] is not { Confirmed: false } latest || now - latest.StartedAt > _correctionWindow)
+        if (_segments.Count == 0 || _segments[^1] is not { Confirmed: false } latest || latest.EndedAt is { } ended && now - ended > _correctionGrace)
         {
             return null;
         }
