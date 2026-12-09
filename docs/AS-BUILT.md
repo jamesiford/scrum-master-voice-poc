@@ -1,5 +1,111 @@
 # Zava Scrum Master voice PoC: as built
 
+## Round 2 final reconciliation (28 November 2026)
+
+This current boundary supersedes historical deployment/prerequisite prose
+below. Film audit, measured per-hop counters, readable participant names
+and the approved atomic re-seed are delivered (ADRs0036/0037).
+Cards/follow-ups/bot deliveries use per-item TeamRecords; the former growing
+2MB document failure is fixed, with zero413 across5,400 actual-shape
+records/300 synthetic standups. Individual Cosmos item limits still apply.
+G7's latest frozen112-case synthetic release passes: dates48/48,
+calendar40/40, intent/items/kinds111/112 each; historical failures remain.
+Guarded retro circle-back is30/30, separate from the retained29/30 cohort.
+
+Defaults remain Acs/Share/Direct, Simulated Room, native non-recording,
+stable hosted4 and optimisation=false. G1/G4/G8 remain failed; native
+joins/attribution/board/barge-in and Copilot acceptance remain n0.
+G9 has only historical3sessions/36turns/3audit chains, not the full
+real-person isolation matrix. G10/G11 content remain unbuilt/not_run,n0;
+completed IQ consent, administrator OBO and zavaw3 catalogue uploads
+are not outstanding human actions.
+
+The latest separate G8 investigation targets zavag9/westus3, failed0/2;
+zavag8's earlier1/2 is historical and its26-resource group is disposed.
+Prompt-only fresh200 then same-name404, different ARM ID404 and both
+cross-name reuse404 controls narrow namespace reuse, not a safe repair.
+The evidence/ADR0047 is reconciled from PR25; its g9 lifecycle-hook changes
+are not in this branch's required m11-p13-iq runtime base. No new G8
+mutation is authorised here. Final checkpoint evidence belongs to
+`gates/r2-reconcile-M11.json`; historical images/counts below are not the
+final deployment. The portal now has two configured participant-name tests.
+
+The first scripted standup and one unchanged retry saved Ended/full recap,
+but each timed out waiting for the final Closed UI; the one captured
+websocket stream has no Closed/leave frame. The E2E fixture now uses the
+same authoritative saved lifecycle as GateRunner, without changing its
+bound or assertions. Missing final UI delivery remains a product defect,
+not a fixed regression or accepted M10 experience trade-off.
+
+Final runtime source `6dd005b` is deployed only to zavaw3: API/portal
+revision103 and bridge11 are digest-pinned, ready and HTTP200, with
+identities/configuration/scale and real secret fingerprints preserved.
+All1196 unique configured checks pass, including1100 .NET and12 E2E;
+builds/lints/typechecks/format pass with zero .NET warnings/errors.
+Mandatory verification passes8/8 after one unchanged retry of a recorded
+external Socket10054 failure (first5/8, no completed run).
+Actual approver-authored ADO item1 revision84 and its audit chain pass,n1.
+Latest Direct3971/5036ms,n7; questions4331/5036ms,n5; zero talk-overs.
+Inherited3472/5194ms,n12/questions3537/5194ms,n9 remains: worse medians
+and unequal single cohorts justify no causal or promotion claim.
+
+Approved operation `9cbda2bd-55c3-43e1-ab8e-c0d899ce623d` is durably
+Completed:29 existing seed items match every approved field, Payments has
+zero sessions/follow-ups/cards and three active cast members. Both verified
+approval records and45 prior item1 comments remain. Same-operation replay
+changes neither29 ADO revisions nor approval records. ADO recovery and
+atomic app publication are separate, not distributed ACID.
+The single authorised native allocation ended Deallocated19:28:30UTC,
+2745.973s/estimatedUSD0.2670-0.2899 compute; disk/IPUSD0.01815/hour
+persists. API/bridge remain HTTP200. Native is intentionally offline;
+fresh scoped allocation authority is required for live native acceptance.
+
+## G8 fourth investigation (ADR0047)
+
+Attempt2 reproduces the namespace failure with a genuine prompt agent and
+deployed capacity1 model, without hosted runtime or inference. Fresh
+creation/read200 in35.382s becomes creation/read404 after exact purge89.229s;
+changing the resource group/full ARM ID also gives immediate creation/read404.
+This rules out hosted execution as a necessary trigger, not a particular
+backend cache implementation. No safe repair or shipped-path change is
+established; full zavag9 cycles remain0/2. New iterations are in
+`gates/g8-proof-4-attempt2-evidence.json`.
+Both cross-name controls fail; a fresh account/fresh unequal-subdomain
+positive control succeeds in31.561s. Unequal names are therefore valid,
+but changing one alias is not a measured recovery. All four owned new
+groups/five scoped deleted-account names are absent. No supported Basic
+namespace reset or internal implementation cause is established.
+
+In the separate PR25 investigation, lifecycle/native guards target only
+fresh zavag9/westus3 and its exact group/subscription. Those hook changes
+are not included in this final branch (ADR0048). Protected deployments
+are untouched. Hosted
+cleanup accepts only absence of the requested agent, not a project,
+workspace, subdomain or unrelated-agent404. Eighteen focused checks and
+all three source builds pass; no Application/Domain/API or default change.
+
+The exact account/project recreation fails while changed-name controls
+work. C's second SDK create was never attempted after its failed read
+precheck; actual create-first U/V controls now fail at second SDK creation
+on both frontends. First create-to-Active57.969/51.131seconds and
+purge84.967/82.249seconds are not full G8 credit. H instead has26/26
+primary404 versus26/26 alternate Active reads after an accepted raw POST;
+raw U creation and a new agent-name control still404. No endpoint
+fallback or SDK-only repair is established or shipped. Full zavag9 cycles remain0/2
+pending measured repair and fresh portal/media privileged consent.
+Keep Direct/Acs/Share, Simulated Room, native non-recording and all
+historical failed/not_run gates; see `gates/M11-gates.md`.
+Both original three-hour lookup windows complete89 actual v1 reads each:
+88 Project-not-found and one expired-token401, with renewal gaps retained.
+Post-window primary creation still404 for both. Original19 privileged reads
+and a final exact-principal check do not establish active GA/PRA authority.
+The bounded investigation and authorised ARM disposal are complete, not G8.
+Scratch30resources/all14 recorded active/deleted Foundry names are absent
+after1140.563seconds; retired zavag8's26resources/one Foundry name are
+absent after1564.758seconds. Zavag9 is not provisioned: its group404 at
+17:51:12UTC means no media VM exists to deallocate. Related directory
+objects and soft-deleted Key Vaults are not asserted absent.
+
 ## Round 2 knowledge (ADR0046)
 
 `tools/KnowledgeProbe` supplies device-code persona sign-in for the portal
@@ -263,8 +369,8 @@ with Simulated Room fallback. Stable hosted relay 4 is retained; candidate 5
 failed readiness/paired protocol (424, completed paired samples n=0).
 Native Windows hosting/TLS/renderer are verified, not native Teams
 attribution/join/board acceptance. Five delegated Copilot skills and package
-1.1.0 are implemented, with real Copilot G5 still open. G7 revised dates fail
-(75%, n=8); historical fallback p95 regression fails (+12.75%, n=12/12),
+1.1.0 are implemented, with real Copilot G5 still open. Historical G7 dates
+failed75%,n8; round-two synthetic dates pass48/48. Historical fallback p95 regression fails (+12.75%, n=12/12),
 and historical p50 +6.19% remains failed. Final configured suites have
 passing evidence after one unchanged retrospective retry; its initial
 model deviation remains a reliability risk. The previous G8 recovery had one complete
@@ -465,7 +571,7 @@ Catalogue upload/RSC and a real meeting are still required to verify delivery.
   Copilot reads, not scheduled voice reads. Native acceptance remains open.
 
 ## 6. Portal
-Overview, Sessions (with pre-brief and timeline), Live console, Follow-ups, Reports, Planning, Retrospective, Story Writer, Models and email, Schedule, Prompts, Team, Roster. Light and dark themes, responsive.
+Overview; Standups (one page, tabs: Pre-brief, Live, Recap and timeline, Latency; Demo tools below); Follow-ups (tabs: Needs a decision, History, Card outbox); Audit chain; Reports; Planning; Retrospective; Story Writer; Schedule; Prompts; Team (tabs: Settings, Roster, Access); Models and email; and for Admins Fleet and Teams (tabs: Teams, Onboard a team). The old #/live, #/roster and #/onboarding links still open the matching tab. The sidebar stays fixed while the page scrolls. Light and dark themes, responsive.
 
 M11 adds team switching, fleet/registry/onboarding and membership management.
 Film product surfaces are now implemented above (ADR0036/0037), rather than

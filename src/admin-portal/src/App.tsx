@@ -2,9 +2,9 @@ import {
   BarChart3,
   BookOpenText,
   Cpu,
+  Link2,
   Building2,
   Network,
-  UserRoundPlus,
   RotateCcw,
   CalendarClock,
   CheckSquare,
@@ -12,7 +12,6 @@ import {
   LayoutDashboard,
   Menu,
   MessageSquareText,
-  Radio,
   Settings2,
   Users,
   X,
@@ -23,7 +22,6 @@ import { useState } from 'react';
 import { HealthBadge } from './features/health/HealthBadge';
 import { FollowUpsPage } from './features/followups/FollowUpsPage';
 import { AuditPage } from './features/audit/AuditPage';
-import { LivePage } from './features/live/LivePage';
 import { OverviewPage } from './features/overview/OverviewPage';
 import { ModelsPage } from './features/models/ModelsPage';
 import { RetrospectivePage } from './features/retrospective/RetrospectivePage';
@@ -31,12 +29,10 @@ import { StoriesPage } from './features/stories/StoriesPage';
 import { PlanningPage } from './features/planning/PlanningPage';
 import { PromptsPage } from './features/prompts/PromptsPage';
 import { ReportsPage } from './features/reports/ReportsPage';
-import { RosterPage } from './features/roster/RosterPage';
 import { SchedulePage } from './features/schedule/SchedulePage';
 import { SessionsPage } from './features/sessions/SessionsPage';
 import { TeamPage } from './features/team/TeamPage';
 import { FleetPage } from './features/admin/FleetPage';
-import { OnboardingWizard } from './features/admin/OnboardingWizard';
 import { TeamsAdminPage } from './features/admin/TeamsAdminPage';
 import { TeamSwitcher } from './team/TeamSwitcher';
 import { useTeams } from './team/TeamContext';
@@ -56,11 +52,17 @@ const adminGroup: { title: string; items: NavItem[] } = {
   items: [
     { id: 'fleet', label: 'Fleet', icon: Network },
     { id: 'teams', label: 'Teams', icon: Building2 },
-    { id: 'onboarding', label: 'Onboard a team', icon: UserRoundPlus },
   ],
 };
 
 const adminPages: PageId[] = ['fleet', 'teams', 'onboarding'];
+
+/** Pages that were merged into a tab of another page. Their old links still work and open that tab, and the parent is highlighted. */
+const navParent: Partial<Record<PageId, PageId>> = {
+  live: 'sessions',
+  roster: 'team',
+  onboarding: 'teams',
+};
 
 /** Navigation follows the work: run a standup, act on the result, learn from it, then configure. */
 const groups: { title: string; items: NavItem[] }[] = [
@@ -68,10 +70,9 @@ const groups: { title: string; items: NavItem[] }[] = [
   {
     title: 'Standups',
     items: [
-      { id: 'sessions', label: 'Sessions', icon: ClipboardList },
-      { id: 'live', label: 'Live console', icon: Radio },
+      { id: 'sessions', label: 'Standups', icon: ClipboardList },
       { id: 'followups', label: 'Follow-ups', icon: CheckSquare },
-      { id: 'audit', label: 'Audit chain', icon: Network },
+      { id: 'audit', label: 'Audit chain', icon: Link2 },
     ],
   },
   {
@@ -81,7 +82,6 @@ const groups: { title: string; items: NavItem[] }[] = [
       { id: 'planning', label: 'Planning', icon: MessageSquareText },
       { id: 'retrospective', label: 'Retrospective', icon: RotateCcw },
       { id: 'stories', label: 'Story Writer', icon: BookOpenText },
-      { id: 'models', label: 'Models and email', icon: Cpu },
     ],
   },
   {
@@ -90,7 +90,7 @@ const groups: { title: string; items: NavItem[] }[] = [
       { id: 'schedule', label: 'Schedule', icon: CalendarClock },
       { id: 'prompts', label: 'Prompts', icon: Settings2 },
       { id: 'team', label: 'Team', icon: Users },
-      { id: 'roster', label: 'Roster', icon: Users },
+      { id: 'models', label: 'Models and email', icon: Cpu },
     ],
   },
 ];
@@ -105,10 +105,8 @@ function Page({ page, go }: { page: PageId; go: (p: PageId) => void }) {
     }
     return page === 'fleet' ? (
       <FleetPage />
-    ) : page === 'teams' ? (
-      <TeamsAdminPage />
     ) : (
-      <OnboardingWizard />
+      <TeamsAdminPage key={page} initialTab={page === 'onboarding' ? 'onboard' : 'registry'} />
     );
   }
   if (!team) {
@@ -123,9 +121,9 @@ function Page({ page, go }: { page: PageId; go: (p: PageId) => void }) {
     case 'overview':
       return <OverviewPage go={go} />;
     case 'sessions':
-      return <SessionsPage />;
+      return <SessionsPage key={team.id} />;
     case 'live':
-      return <LivePage key={team.id} />;
+      return <SessionsPage key={team.id + 'live'} initialTab="live" />;
     case 'followups':
       return <FollowUpsPage />;
     case 'audit':
@@ -147,7 +145,7 @@ function Page({ page, go }: { page: PageId; go: (p: PageId) => void }) {
     case 'team':
       return <TeamPage />;
     case 'roster':
-      return <RosterPage />;
+      return <TeamPage key="roster" initialTab="roster" />;
     default:
       return null;
   }
@@ -157,9 +155,9 @@ function Nav({ page, go, onPick }: { page: PageId; go: (p: PageId) => void; onPi
   const { isAdmin } = useTeams();
   const shown = isAdmin ? [...groups, adminGroup] : groups;
   return (
-    <nav aria-label="Main" className="flex flex-col gap-6 px-3 py-4">
+    <nav aria-label="Main" className="flex flex-col gap-4 px-3 py-3">
       {shown.map((g) => (
-        <div key={g.title || 'top'} className="grid gap-1">
+        <div key={g.title || 'top'} className="grid gap-0.5">
           {g.title && (
             <p className="px-3 pb-1 text-xs font-medium uppercase tracking-wide text-muted">
               {g.title}
@@ -169,14 +167,14 @@ function Nav({ page, go, onPick }: { page: PageId; go: (p: PageId) => void; onPi
             <a
               key={id}
               href={`#/${id}`}
-              aria-current={page === id ? 'page' : undefined}
+              aria-current={(navParent[page] ?? page) === id ? 'page' : undefined}
               onClick={() => {
                 go(id);
                 onPick();
               }}
               className={cx(
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition',
-                page === id
+                'flex items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-medium transition',
+                (navParent[page] ?? page) === id
                   ? 'bg-brand-soft text-brand'
                   : 'text-muted hover:bg-subtle hover:text-ink',
               )}
@@ -199,10 +197,10 @@ export function App() {
   const { page, go } = useRoute();
   const [open, setOpen] = useState(false);
   return (
-    <div className="flex min-h-full">
+    <div className="flex h-full overflow-hidden">
       <aside
         className={cx(
-          'fixed inset-y-0 left-0 z-30 w-64 overflow-y-auto border-r border-line bg-surface transition-transform lg:static lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-30 w-64 shrink-0 overflow-y-auto [scrollbar-width:thin] border-r border-line bg-surface transition-transform lg:static lg:h-full lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -224,8 +222,8 @@ export function App() {
           onClick={() => setOpen(false)}
         />
       )}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-line bg-surface/80 px-4 backdrop-blur lg:px-8">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <header className="z-10 flex h-16 shrink-0 items-center justify-between border-b border-line bg-surface/80 px-4 backdrop-blur lg:px-8">
           <button
             aria-label="Open menu"
             className="rounded-lg p-2 text-muted hover:bg-subtle lg:hidden"
@@ -237,9 +235,11 @@ export function App() {
             <HealthBadge />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 lg:px-8">
-          <Page page={page} go={go} />
-        </main>
+        <div className="min-h-0 flex-1 overflow-y-auto" id="main-scroll">
+          <main className="mx-auto w-full max-w-7xl px-4 py-8 lg:px-8">
+            <Page page={page} go={go} />
+          </main>
+        </div>
       </div>
     </div>
   );

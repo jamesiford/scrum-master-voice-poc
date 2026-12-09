@@ -69,8 +69,7 @@ public sealed class VoiceGateway(
     private string? _directive;
     private string? _deferNotes;
     private string? _speechSpeaker;
-    private string? _lastActiveId;
-    private DateTimeOffset _lastActiveAt;
+    private readonly UtteranceSpeakers _talkers = new();
     private readonly Dictionary<string, int?> _pendingItem = [];
     private readonly List<string> _offTopic = [];
     private readonly List<string> _parking = [];
@@ -455,13 +454,18 @@ public sealed class VoiceGateway(
                 break;
             case "speaking":
                 var talker = Str(json, "memberId") ?? string.Empty;
-                if (Bool(json, "active"))
+                var talking = Bool(json, "active");
+
+                // Voice activity usually starts before Teams says who is talking, so the segment was first credited to the member whose turn it
+                // is. Move it to the real talker so a side discussion counts as off-topic talk (and can be parked) instead of as the holder's.
+                if (_talkers.Report(talker, talking, clock.UtcNow) is { InProgress: true } correction)
                 {
-                    _lastActiveId = talker;
+                    await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(correction.From), false, clock.UtcNow)));
+                    _speechSpeaker = correction.To;
+                    _bargeSpeaker = correction.To;
                 }
 
-                _lastActiveAt = clock.UtcNow;
-                await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(talker), Bool(json, "active"), clock.UtcNow)));
+                await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(talker), talking, clock.UtcNow)));
                 break;
             case "utterance":
                 await OnUtteranceAsync(Str(json, "memberId") ?? string.Empty, Str(json, "text") ?? string.Empty, Int(json, "durationMs"), fromCast: true);
@@ -555,13 +559,14 @@ public sealed class VoiceGateway(
         {
             case UserSpeechStarted:
                 _speechStartedAt = clock.UtcNow;
-                _speechSpeaker = ResolveSpeaker();
+                _speechSpeaker = _talkers.Begin(clock.UtcNow, FallbackSpeaker());
                 _bargeSpeaker = _speechSpeaker;
                 _bargeCheckAt = _floor.AgentHasFloor && _audioStarted ? clock.UtcNow.AddMilliseconds(options.Value.BargeInMs) : null;
                 _bargeSustainedAt = _bargeCheckAt is null ? null : clock.UtcNow.AddMilliseconds(options.Value.SustainedBargeInMs);
                 await ExecuteAsync(_floor.Handle(new SpeechActive(Attribute(_speechSpeaker), true, clock.UtcNow)));
                 break;
             case UserSpeechStopped:
+                _talkers.End(clock.UtcNow);
                 _bargeCheckAt = null;
                 _bargeSustainedAt = null;
                 _lastHumanEnd = clock.UtcNow;
@@ -572,10 +577,11 @@ public sealed class VoiceGateway(
             case UserTranscript t:
                 _pendingTranscripts = Math.Max(0, _pendingTranscripts - 1);
                 _turnTranscriptMs = (int)Math.Max(0, (clock.UtcNow - _lastStoppedAt).TotalMilliseconds);
+                var transcriptSpeaker = _talkers.Take(clock.UtcNow, FallbackSpeaker());
                 if (!string.IsNullOrWhiteSpace(t.Text))
                 {
                     var started = _speechStartedAt ?? clock.UtcNow.AddSeconds(-2);
-                    await OnUtteranceAsync(_speechSpeaker ?? ResolveSpeaker(), t.Text.Trim(), (int)(clock.UtcNow - started).TotalMilliseconds, fromCast: false);
+                    await OnUtteranceAsync(transcriptSpeaker, t.Text.Trim(), (int)(clock.UtcNow - started).TotalMilliseconds, fromCast: false);
                 }
 
                 break;
@@ -946,17 +952,9 @@ public sealed class VoiceGateway(
     private string Attribute(string memberId) =>
         _proxy.FirstOrDefault(p => p.Value == memberId && p.Key == _floor.CurrentMemberId).Key ?? memberId;
 
-    // In Teams the mixed audio has no speaker, so the member whose "speaking" event is live (or was a moment ago) is the speaker.
-    // Without one, the person whose turn it is is the best guess; the Simulated Room has an explicit presenter.
-    private string ResolveSpeaker()
-    {
-        if (_lastActiveId is not null && clock.UtcNow - _lastActiveAt < TimeSpan.FromSeconds(2))
-        {
-            return _lastActiveId;
-        }
-
-        return _session.Mode == "acs" ? _floor.CurrentMemberId ?? _presenter : _presenter;
-    }
+    // In Teams the mixed audio has no speaker, so a segment is credited to the talker the roster named (see UtteranceSpeakers). Without one, the
+    // person whose turn it is is the best guess; the Simulated Room has an explicit presenter.
+    private string FallbackSpeaker() => _session.Mode == "acs" ? _floor.CurrentMemberId ?? _presenter : _presenter;
 
     private MemberBrief? MemberOf(string memberId) => _session.PreBrief?.Members.FirstOrDefault(m => m.MemberId == memberId);
 

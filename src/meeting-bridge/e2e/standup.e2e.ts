@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { setTimeout } from 'node:timers/promises';
 import { after, before, describe, it } from 'node:test';
 import { chromium, type Browser, type Page } from 'playwright-core';
 
@@ -36,6 +37,26 @@ async function post<T>(path: string, body: unknown = {}): Promise<T> {
   return (await response.json().catch(() => undefined)) as T;
 }
 
+async function waitForClose(page: Page, sessionId: string): Promise<void> {
+  const deadline = Date.now() + 8 * 60_000;
+  while (Date.now() < deadline) {
+    if (
+      await page.evaluate(
+        () => document.getElementById('floor')?.textContent?.startsWith('Closed') === true,
+      )
+    )
+      return;
+
+    // Match GateRunner: a missing final UI frame must not hide the saved lifecycle result.
+    const response = await fetch(`${api}/api/sessions/${sessionId}`);
+    assert.ok(response.ok, `session read -> ${response.status} ${await response.clone().text()}`);
+    const current = (await response.json()) as Pick<SessionDetail, 'status'>;
+    if (current.status === 'Ended') return;
+    await setTimeout(1000);
+  }
+  throw new Error(`Standup ${sessionId} did not end within eight minutes`);
+}
+
 describe('Simulated Room standup (scenes 2 to 5)', () => {
   let browser: Browser;
   let page: Page;
@@ -63,11 +84,7 @@ describe('Simulated Room standup (scenes 2 to 5)', () => {
       { timeout: 30_000 },
     );
     await page.getByRole('button', { name: 'Start standup' }).click();
-    await page.waitForFunction(
-      () => document.getElementById('floor')?.textContent?.startsWith('Closed'),
-      null,
-      { timeout: 8 * 60_000 },
-    );
+    await waitForClose(page, sessionId);
 
     captions = await page.locator('.caption').allInnerTexts();
     latencyText = await page.locator('#latency').innerText();

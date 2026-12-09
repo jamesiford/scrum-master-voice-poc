@@ -1,0 +1,204 @@
+{
+  "step": "r2-reconcile",
+  "date": "2026-11-28",
+  "status": "done",
+  "runtimeBase": "m11-p13-iq",
+  "documentationEvidenceBranch": "m11-p13-g8b",
+  "aggregate": {
+    "dotnet": {
+      "total": 1100,
+      "passed": 1100,
+      "failed": 0,
+      "skipped": 0,
+      "suites": {
+        "Domain": 464,
+        "Application": 252,
+        "Infrastructure": 144,
+        "Api": 190,
+        "Architecture": 16,
+        "AgentHost": 9,
+        "MediaBot": 25
+      }
+    },
+    "bridgeUnit": { "passed": 13, "failed": 0 },
+    "portal": { "passed": 2, "failed": 0 },
+    "knowledgeTool": { "passed": 16, "failed": 0 },
+    "pureChecks": {
+      "greenfield": 20,
+      "cleanup": 14,
+      "demoConfiguration": 7,
+      "demoParsers": 3,
+      "knowledgeConsent": 7,
+      "knowledgeParsers": 2
+    },
+    "bridgeE2e": {
+      "status": "pass_after_bounded_fixture_correction",
+      "uniqueConfigured": 12,
+      "uniquePassed": 12,
+      "retroPassed": 6,
+      "retroSeconds": 309.905609,
+      "firstAggregate": {
+        "passed": 6,
+        "cancelled": 6,
+        "standupSeconds": 487.414472,
+        "visualTimeoutMs": 480000
+      },
+      "unchangedStandupRetry": {
+        "passed": 0,
+        "cancelled": 6,
+        "seconds": 493.226456
+      },
+      "correctedStandup": {
+        "passed": 6,
+        "failed": 0,
+        "cancelled": 0,
+        "seconds": 339.431374
+      },
+      "authoritativeSavedLifecycleAndBoundPreserved": true,
+      "finalUiDeliveryFixed": false,
+      "realRetries": 2,
+      "diagnosticImportFailureBeforeCases": "ERR_INVALID_MODULE_SPECIFIER; corrected file URI"
+    },
+    "build": "pass",
+    "typecheckAndLint": "pass",
+    "format": "pass",
+    "dotnetBuild": { "warnings": 0, "errors": 0, "seconds": 36.63 },
+    "uniqueChecksPassed": 1196
+  },
+  "gates": {
+    "G1": "failed",
+    "G2": "not_run",
+    "G3": "measured",
+    "G4": "failed",
+    "G5": "not_run",
+    "G6": "not_run",
+    "G7": "measured",
+    "G8": "failed",
+    "G9": "measured",
+    "G10": "not_run",
+    "G11": "not_run"
+  },
+  "defaults": {
+    "bridge": "Acs",
+    "board": "Share",
+    "voice": "Direct",
+    "optimiseTurnPreparation": false,
+    "nativeRecording": false,
+    "hostedStable": 4
+  },
+  "deployment": {
+    "status": "ready_verified_configuration_preserved",
+    "environment": "zavaw3",
+    "region": "westus3",
+    "sourceCommit": "6dd005b26d801af0b976630b9fad9f9756195cbe",
+    "apiPortalDigest": "sha256:26e104353c25f33535179069931170a911281d5f0dc49afdc1ef9c9e5133f82c",
+    "bridgeDigest": "sha256:4a0e7c5131420858cf96d64905621ebc6c85f1b529909cc5ce37525dabaf3536",
+    "acrBuilds": ["ds1c", "ds1d"],
+    "earlierUndeployedBuilds": ["ds1a", "ds1b"],
+    "apiRevision": "ca-api-3fsyvjqqjw5go--0000103",
+    "bridgeRevision": "ca-bridge-3fsyvjqqjw5go--0000011",
+    "apiHealth": 200,
+    "bridgeHealth": 200,
+    "apiEnvCount": 37,
+    "bridgeEnvCount": 9,
+    "identityConfigurationTemplateScalePreserved": true,
+    "actualSecretFingerprintsPreserved": true,
+    "checkedAt": "2026-11-28T19:13:46.6276407Z",
+    "mandatoryVerify": {
+      "status": "pass_after_one_external_transport_retry",
+      "initialChecksPassed": 5,
+      "initialChecksFailed": 3,
+      "initialCompleteRuns": 0,
+      "initialError": "SocketException (10054): An existing connection was forcibly closed by the remote host",
+      "retry": 1,
+      "servicesHealthAfterFailure": [200, 200],
+      "checksPassed": 8,
+      "checksFailed": 0,
+      "completeRuns": 1,
+      "sessionId": "c41dfd41-899f-449a-b9b8-f8777fe2aa0e",
+      "approvedRevision": 84,
+      "workItemId": 1,
+      "actualApproverAuthorAndAuditVerified": true,
+      "latency": {
+        "total": { "p50Ms": 3971, "p95Ms": 5036, "n": 7 },
+        "questions": { "p50Ms": 4331, "p95Ms": 5036, "n": 5 },
+        "talkOvers": 0,
+        "humanTranscriptPieces": 14
+      },
+      "hops": {
+        "speechEndToTranscript": { "p50Ms": 0, "p95Ms": 151, "n": 7 },
+        "analyser": { "p50Ms": 55, "p95Ms": 82, "n": 7 },
+        "decisionModel": { "p50Ms": 213, "p95Ms": 337, "n": 7 },
+        "orchestration": { "p50Ms": 2069, "p95Ms": 2772, "n": 7 },
+        "voiceFirstAudio": { "p50Ms": 1435, "p95Ms": 2838, "n": 7 }
+      },
+      "priorInheritedDefault": {
+        "total": { "p50Ms": 3472, "p95Ms": 5194, "n": 12 },
+        "questions": { "p50Ms": 3537, "p95Ms": 5194, "n": 9 }
+      },
+      "questionDefinition": "Clarify or Unblocker; existing SummaryWriter nearest-rank",
+      "causalPerformanceOrHumanAcceptanceClaim": false
+    },
+    "officialValidationChecksPassed": 5,
+    "liveRoleProof": {
+      "AcrPull": true,
+      "exactCosmosAssignmentsPreserved": 4,
+      "checkedAt": "2026-11-28T19:19:06.6914173Z"
+    },
+    "native": {
+      "sourceCommit": "13a842de729342c053522eb078f12294c4c9e934",
+      "codeUnchangedSinceSource": true,
+      "sha256": "2B04F8C8A2620B5A891ED95C105417C643C0938DB6E437B84A2B4860B8CA0445",
+      "productVersion": "1.0.0+13a842de729342c053522eb078f12294c4c9e934",
+      "consolasPresent": true,
+      "trustedHttpsReadyWhileAllocated": true,
+      "renderer": [1280, 720],
+      "recording": false,
+      "maxConcurrentMeetings": 1,
+      "startTimestamp": "2026-11-28T18:42:44.3366297Z",
+      "runningTimestamp": "2026-11-28T18:44:00.6806147Z",
+      "initialPowerState": "Deallocated",
+      "finalPowerState": "Deallocated",
+      "deallocationRequestedAt": "2026-11-28T19:27:24.2595309Z",
+      "deallocatedAt": "2026-11-28T19:28:30.3100686Z",
+      "allocationSeconds": 2745.973,
+      "estimatedComputeUsd": [0.267, 0.2899],
+      "estimatedComputeUsdPerHour": [0.35, 0.38],
+      "retainedDiskAndIpUsdPerHour": 0.01815,
+      "finalApiAndBridgeHealth": [200, 200],
+      "governanceChanged": false,
+      "newStarts": 1
+    }
+  },
+  "reseed": {
+    "status": "Completed",
+    "operationId": "9cbda2bd-55c3-43e1-ab8e-c0d899ce623d",
+    "followUpId": "a1bec3f0-ae9a-4800-9afe-45609b21e236",
+    "scopedTeams": ["team-payments"],
+    "existingItemsRestored": 29,
+    "allApprovedFieldsMatch": true,
+    "sessions": 0,
+    "followUps": 0,
+    "cards": 0,
+    "activeCastCount": 3,
+    "verifiedApprovalRecordsRetained": 2,
+    "priorItem1CommentsRetained": 45,
+    "sameOperationReplayCompleted": true,
+    "sameOperationReplayAdoRevisionsUnchanged": true,
+    "sameOperationReplayApprovalRecordsUnchanged": true,
+    "actualAdminApprovalVerified": true,
+    "checkedAt": "2026-11-28T19:26:15.4397166Z",
+    "distributedAcidOrCommentDeletion": false
+  },
+  "newFixedResourcesUsdPerHour": 0,
+  "humanAcceptance": {
+    "nativeJoins": 0,
+    "nativeAttribution": 0,
+    "nativeBargeIn": 0,
+    "boardParticipantDelivery": 0,
+    "copilot": 0,
+    "isolationMatrix": 0,
+    "knowledge": 0,
+    "workIq": 0
+  }
+}

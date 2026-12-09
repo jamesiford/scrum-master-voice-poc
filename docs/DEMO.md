@@ -1,5 +1,76 @@
 # Demo runbook
 
+## Final round-two filming handoff (28 November 2026)
+
+Use Acs/Share/Direct for the saved-follow-up story, with the Simulated Room
+labelled fallback. Audit chain, measured Live per-hop p50/p95/n, readable
+speaker/guest names and Admin atomic re-seed are delivered.
+Per-item storage fixes the growing-document413 failure; do not use the
+legacy reset as a workaround. After the final verification, use a new
+approved re-seed operation and retain its id before preparing any take.
+The current checkpoint/result is `gates/r2-reconcile-M11.json`; historical
+operation67ad9b4c and images below are not the new final state.
+
+The final completed operation is
+`9cbda2bd-55c3-43e1-ab8e-c0d899ce623d`:29 existing items restored,
+Payments sessions/follow-ups/cards0/0/0 and three active cast members.
+Its no-op replay preserves all29 ADO revisions and approval records;
+45 prior item1 comments remain. Runtime source6dd005b is ready on API/
+portal103 and bridge11; mandatory verify8/8, actual approver revision84.
+Do not rerun verification after this clean reset before a take, because
+it deliberately creates a standup and writes an approved comment.
+Native VM is Deallocated after the single final verification allocation;
+API/bridge remain ready/HTTP200. Obtain new scoped allocation authority
+before any native rehearsal. Do not spend the previous authority twice.
+
+Scout must still run the real-person acceptance: ten native unattended
+joins; distinct roster/guest attribution and overlaps; audible barge-in
+including protected opening/recap; automatic board visibility for every
+guest/mobile participant, content/legibility and<=2second updates/recovery;
+five Copilot skills with genuine positive/negative/streaming cases; and the
+member/no-member/multi-team/other-tenant isolation matrix. Retain sample
+counts, session/full correlation ids, actual revisions and failures.
+Native remains non-recording and cannot demonstrate saved spoken proposals.
+G1/G4/G8 remain failed; synthetic date48/48 and guarded retro30/30
+do not close human acceptance. Obtain the exact authorised source/persona/
+billing fixtures before IQ consumers; consent/catalogue is already complete.
+Do not edit the OneDrive Presenter Pack or manufacture persona evidence.
+
+**FILM-CLOSE-UX, Scout:** verify the default ACS room's final Closed/leave
+experience against Edition B before capture. Two scripted visual-close
+waits timed out despite saved Ended/full recap; one diagnostic stream lacks
+the final Closed/leave frame. The corrected E2E fixture follows GateRunner's
+saved lifecycle, not proof that this UI defect is repaired. Check the portal
+session/audit to distinguish saved completion from missing client delivery;
+do not present a visibly worse close as an accepted trade-off.
+
+## G8 fourth investigation
+
+Attempt2's prompt-only reproduction and different-resource-group control
+still fail after account recreation. They do not supply a runnable zavag9
+demo or justify changing names/endpoints between takes. No presenter
+action, protected deployment or default adapter changes.
+The fresh unequal-name positive control works, but both reused-alias
+controls fail. Scratch cleanup is complete; the safe repair and full proof
+remain incomplete. Do not present this causal evidence as a G8 pass.
+
+Fresh zavag9 is not yet a proven demo deployment: full empty cycles0/2.
+Do not substitute alternate Foundry hostnames, rotate names, bypass
+project404 cleanup or ask the presenter to wait manually. Actual
+create-first SDK controls fail at second creation on both frontends.
+An accepted H write with alternate Active/primary404 readback is not
+two repeatable full cycles or a demonstrated endpoint repair.
+DEPLOY.md/ADR0047 record bounded diagnosis and the exact fresh consent
+authority. Existing Direct/Acs/Share and Simulated Room remain unchanged;
+no protected deployment or presenter pack is modified.
+Both complete three-hour lookup controls still fail; actual89-read
+denominators and credential gaps are retained. Fresh consent authority
+remains absent after19 privileged reads and final exact-principal read.
+Bounded collection and authorised scratch/retired zavag8 ARM disposal are
+complete. Zavag9's group is absent at17:51:12UTC; no VM was provisioned
+or deallocated there. These cleanup outcomes do not repair G8 or supply
+a runnable zavag9 demo.
+
 ## Round 2 knowledge fixture handoff
 
 Do not demonstrate a standards answer or claim permission trimming yet.
@@ -205,7 +276,7 @@ another, then open **Audit chain**, paste its full correlation id or `zsa-`
 tag and inspect the actual Azure DevOps comment. The page shows the stored
 meeting/session identity, turns, proposal hash, named Entra decision,
 approval-record link and real item/revision ids; missing evidence is explicit.
-The Live console shows each measured hop's p50/p95 and sample count. Missing
+The **Latency** tab of **Standups** shows each measured hop's p50/p95 and sample count. Missing
 samples are not zero estimates; browser send timing is local, not network
 latency, and overlapping hop percentiles must not be added. Roster identities
 provide readable speaker names, while unmapped/anonymous participants are
@@ -365,7 +436,7 @@ exact Gen2/purge parameters; never reset or tear down the running demo zavaw3.
 Placeholders: `<tenant-id>` and `<your-organisation>` come from your user secrets (`Azure:TenantId`, `Ado:Org`) or the azd environment (`AZURE_TENANT_ID`, `ADO_ORG_URL`); see README.
 1. `az login --tenant <tenant-id>`.
 2. Open the portal (local: `dotnet run --project src\Zava.Scrum.AppHost --launch-profile http`, Aspire dashboard at http://localhost:15888; Azure: the API URL printed by `azd up`).
-3. **Live console** tab > **Reset demo** (clears sessions, follow-ups and cards; Azure DevOps is not touched).
+3. **Standups** > **Demo tools** > **Reset demo** (clears sessions, follow-ups and cards; Azure DevOps is not touched).
 4. **Team** tab > check the sprint goal. **Roster** tab > **Sync roster**.
 5. Re-seed the approved Payments sandbox with `dotnet run --project tools\SeedAdo -- --tenant <tenant-id> --org https://dev.azure.com/<your-organisation> --payments-only`. It resets seed-tagged items in place and moves Sprint 42/43 dates relative to today; it does not remove previous comments, extra retro tasks, meetings or reset the app roster/cast. Check actual ids; never assume a fresh project starts at work item 1.
 6. Teams: use the environment-specific **1.1.0** package in `appPackage\dist`, complete the rollout below and bind its conversation to this team. Messaging the bot alone does not authorise team card routing.
@@ -436,7 +507,7 @@ references: [enable Copilot](https://learn.microsoft.com/microsoftteams/platform
 ## Scripted run (Simulated Room, about 3 minutes)
 1. **Sessions** > **Prepare now** > open the pre-brief with **View** (burndown, flags, questions).
 2. **Simulated Room**. Tick **Autopilot (cast plays my lines)** in the room, then press **Start standup**, to let the demo cast play the three-person standup (Daniel Park, Maya Lin and Admin).
-3. Watch the **Live console** tab: floor, current speaker, timebox, parking lot, latency. Controls: **Begin**, **Skip speaker**, **Mute agent**, **Unmute**, **Take over**, **Hand back**, **End standup**.
+3. Open the **Live** tab of **Standups**: floor, current speaker, timebox, parking lot, latency. Controls: **Begin**, **Skip speaker**, **Mute agent**, **Unmute**, **Take over**, **Hand back**, **End standup**.
 4. When the standup ends: **Follow-ups** tab. The page shows **Deciding as** your signed-in account (your Entra identity is what is recorded). Press **Approve and write** on one, **Reject** another. The comment in Azure DevOps ends with `Correlation: zsa-...`; open `/api/audit/zsa-...` (or the full trace id on the session) to see the chain.
 5. Open Azure DevOps and show the "Approved by ..." comment on the approved item and nothing on the rejected one.
 6. **Reports** tab: sprint summary, monthly report, then ask "How is attendance?" (the same answer works in Teams chat).
@@ -447,11 +518,11 @@ references: [enable Copilot](https://learn.microsoft.com/microsoftteams/platform
 
 For the M11 native-media alternative and its non-recording limitation, see "Teams-native media (6a/6b)" and "Native board and meeting events (7)" below. The existing ACS path remains the default for the full follow-up demo.
 1. Create a Teams meeting in the demo tenant and copy the join link.
-2. **Live console** tab > pick a prepared session > paste the link > **Start in Teams**.
+2. **Standups** > pick a prepared session > **Live** tab > paste the link > **Start in Teams**.
 3. Admit "Zava Scrum Agent" from the lobby. The bridge status line shows Joining, Lobby, Connected, Live.
 4. Roster members who join are matched by name (a Teams user called "System Administrator" matches the roster member "Admin"). Anyone who does not join is marked absent. The standup begins 8 seconds after the first match; use **Begin** if it does not.
 5. The agent shares the standup board as its screen (flagged-item agenda first, then each speaker's items). Share status appears as Bridge events.
-6. Anything that goes wrong is shown on the Live console tab as a Bridge event (invalid link, lobby denied, removed).
+6. Anything that goes wrong is shown on the Live tab of Standups as a Bridge event (invalid link, lobby denied, removed).
 
 ### Things worth showing in a live run
 - Ask "Scrum Agent, is that one overdue? What was the due date?" mid-update.
@@ -487,7 +558,7 @@ Needs `az login`, the stack running and, for packs, a reachable Azure DevOps pro
 ## Sprint planning (M9a)
 Needs the stack running and a seeded sandbox (re-run `SeedAdo` first: it adds the next iteration "Sprint 43" and 10 backlog items, and puts back anything a plan moved). The velocity history is the illustrative fixture and the portal says so.
 
-1. **Reset:** **Live console** > **Reset demo** (clears packs, sessions, follow-ups and cards; Azure DevOps is not touched).
+1. **Reset:** **Standups** > **Demo tools** > **Reset demo** (clears packs, sessions, follow-ups and cards; Azure DevOps is not touched).
 2. **Planning** tab. Optional: set **Maya Lin**'s availability to 50 and leave the field; her capacity halves the next time you prepare the pack, and the plan warns if she is overloaded.
 3. Press **Prepare pack**. The page shows the draft goal, the velocity range, capacity bars per person, the proposed selection (carry-over first, then ready backlog items in order, suggested owners marked), **Not planned** with a reason on each excluded item (no story points, no acceptance criteria, too large, beyond capacity, not started), and a warning when the plan is over- or under-committed.
 4. The card **Sprint planning: Sprint 43** arrives in **Follow-ups** > **Show card outbox** and in Teams, with **Approve plan** and **Reject**.
@@ -508,10 +579,10 @@ or native acceptance. See ADR0030 and `gates/M11-gates.md`.
 Redo reconciliation's first aggregate retrospective passes6/6 in310.03s,
 without a prompt, cast, assertion change or retry; the historical risk remains.
 
-1. **Reset:** **Live console** > **Reset demo**.
+1. **Reset:** **Standups** > **Demo tools** > **Reset demo**.
 2. **Retrospective** tab > **Prepare retro**. A card **Run it by voice** appears.
 3. Press **Start in Simulated Room**. The room opens in a new tab: press **Start standup** after ticking the autopilot box (or open the room link with `&autopilot=1`, as the e2e does). The cast (`demo/cast/payments-retro.yaml`) plays three people: Daniel steps away and is circled back to, Maya gives one unclear note so the agent asks "Is that something to start, stop or keep doing?", and Daniel corrects himself inside one answer.
-4. Watch the board in the Teams meeting's shared screen (three columns that fill live, then the actions), or the **Live console** for the floor and timer. After the round the agent reads the themes back, asks for an action from each person and confirms the owner, then closes with a recap.
+4. Watch the board in the Teams meeting's shared screen (three columns that fill live, then the actions), or the **Live** tab of **Standups** for the floor and timer. After the round the agent reads the themes back, asks for an action from each person and confirms the owner, then closes with a recap.
 5. The Scrum Master gets a **Retrospective actions** card (**Follow-ups** > **Show card outbox**, and in Teams) and a summary in the recap channel. Press **Reject** on a copy of the card first if you want to show that nothing is created.
 6. Verify **Deciding as** in **Follow-ups** and approve. Azure DevOps shows one Task per action tagged `retro-action` in `Sprint 43`, with the owner tag and authenticated approver attribution; no typed name supplies approval authority.
 7. In a Teams meeting: **Retrospective** tab > **Prepare retro**, paste the meeting link and press **Start in Teams** (not checked live yet; the standup run is the reference). `Retro:Minutes` sets the timebox and `Retro:Format` the questions.
@@ -527,7 +598,7 @@ Do not create another calendar app/secret or touch mcm. Configure actual roster
 emails and sync their distinct Entra ids before proposing meetings.
 Without the grant/organiser, use the `.ics` fallback; do not claim live invites.
 
-1. **Reset:** **Live console** > **Reset demo**.
+1. **Reset:** **Standups** > **Demo tools** > **Reset demo**.
 2. **Schedule** tab, **Proposed sprint calendar**: the plan for the next sprint (daily standups, planning on day one, the retrospective on the last day; a review only when `Team:HasSprintReview` is true). Press **Download .ics (fallback)** to see the file.
 3. Press **Propose calendar**. The card **Proposed sprint calendar: Sprint 43** arrives in **Follow-ups** > **Show card outbox** and in Teams, with **Approve** and **Reject**.
 4. **Reject** first: nothing is created. **Propose calendar** again.
@@ -542,8 +613,9 @@ Workbooks, select the actual team and the last hour. Inspect hop latency and the
 same operation id's approval/write chain. An accepted join is not an established
 call; native live samples remain absent until the organiser/roster gates pass.
 Never enable content capture for a demo. The72 synthetic decision report and
-blocking release command are in `demo/evaluation/README.md`; G7 currently fails
-spoken dates, not item leakage. Rules do not supply model probabilities or
+blocking release command are in `demo/evaluation/README.md`; historical G7
+dates75%,n8 failed, while the round-two112-case synthetic release passes
+dates48/48 and calendar40/40. Rules do not supply model probabilities or
 comment kinds. Foundry live quality, knowledge and Work IQ remain unrun.
 
 Checked live2026-11-27: select `team-payments` and the recorded trace
@@ -578,10 +650,10 @@ To drive a deployed API behind Easy Auth, pass `--api <url> --token <bearer>` (o
 To stand the whole environment up from nothing, and to check it afterwards, see `docs/DEPLOY.md` (`azd up`, then `pwsh infra/hooks/verify.ps1`). Run the gate runner against the deployed API with a token from `az account get-access-token --scope api://<PORTAL_CLIENT_ID>/access_as_user`; `docs/gates/baseline-M10-deployed/` holds the deployed M10 baseline.
 
 ## Teams, onboarding and roles (M11 prompt 3A)
-The portal serves every team. The switcher in the sidebar lists only the teams you belong to and remembers your choice; an Admin sees all of them and gets an **Administration** group (Fleet, Teams, Onboard a team).
+The portal serves every team. The switcher in the sidebar lists only the teams you belong to and remembers your choice; an Admin sees all of them and gets an **Administration** group (Fleet, Teams; onboarding is the second tab of Teams).
 
 - **Roles.** Admin (the Entra app role) manages the registry and sees every team. In each team a person is a **team lead** (approve, schedule, edit prompts, manage members), a **member** or a **reader** (read only). A person in no team sees "You are not in a team yet". Add people on the Team page by Entra object id, or set an Entra group on the team and press **Sync from Entra group**.
-- **Onboard a team.** Administration > Onboard a team: name and id, the Azure DevOps organisation (press **Load projects**, then pick the project and team), **Run test** (every step must pass), create and sync the roster, schedule, an optional Teams channel id, then **Enable**. The team stays a draft until the last step. Adding a new Azure DevOps organisation first needs the human gate in `docs/DEPLOY.md`.
+- **Onboard a team.** Administration > Teams > **Onboard a team** tab: name and id, the Azure DevOps organisation (press **Load projects**, then pick the project and team), **Run test** (every step must pass), create and sync the roster, schedule, an optional Teams channel id, then **Enable**. The team stays a draft until the last step. Adding a new Azure DevOps organisation first needs the human gate in `docs/DEPLOY.md`.
 - **Bind a Teams channel.** In a channel the bot is installed in but no team is bound to, the bot answers with a card and nothing else. An Admin or that team's lead types the team id and presses **Bind**. Or add the channel id on the team's edit panel.
 - **Three demo teams.** `dotnet run --project tools\SeedAdo` seeds Payments, Identity and Catalogue (one project each). The API registers them from `Demo:Teams`. For the film set `Demo:PaymentsOnly=true` and seed with `--payments-only`: one team, as before.
 - **Prompts.** The Prompts page edits the selected team's override and says whether the default, a deployment override or the team's own is in effect.
@@ -590,7 +662,16 @@ The portal serves every team. The switcher in the sidebar lists only the teams y
 - **Three at once.** `dotnet run --project tools\GateRunner -- --label g9 --teams team-payments,team-b,team-c --api <url> --token <bearer> --out docs\gates\g9 --check-audit` runs three Simulated Room standups together (it registers the extra teams as copies of the first). `--summarise <dir> --only-team <id>` filters the summary by team.
 
 ## Comparing a realtime model or the silence setting (M11 prompt 3B)
-`docs/gates/m11-p3b/bench.ps1` sets the model, the analyser mode, the silence setting and the cast on the deployed API and bridge, then runs the gate harness with three Simulated Room standups at once (one per team) and saves the results. Example: `pwsh docs/gates/m11-p3b/bench.ps1 -Configs rt21-model,rt21-rules`. The valid analyser modes are `Model` (the decision model reads each utterance) and `Rules`. `Demo__CastFile=demo/cast/payments-standup-pauses.yaml` on the bridge plays the cast with mid-sentence pauses (`[pause N]` in a line). Compare only batches run next to each other: the same configuration moved by about 25 % between time windows. `GateRunner` prints the number of times the agent spoke over a person and the transcript pieces per run. If `prepare` returns 500 after many runs, see the Cosmos item limit in `docs/gates/m11-p3b/README.md` and use `POST /api/demo/reset`.
+`docs/gates/m11-p3b/bench.ps1` sets the model, analyser, silence and cast on
+the deployed API/bridge, then runs three Simulated Room standups at once
+and saves the results. Example:
+`pwsh docs/gates/m11-p3b/bench.ps1 -Configs rt21-model,rt21-rules`.
+Valid analyser modes are `Model` and `Rules`.
+`Demo__CastFile=demo/cast/payments-standup-pauses.yaml` plays mid-sentence
+pauses. Compare adjacent batches: the same configuration moved about25%
+between windows. GateRunner records talk-overs and transcript-piece counts.
+Per-item storage now fixes the historical growing-document413 defect;
+use approved atomic re-seed only for an intentional new take.
 
 ## Approving as yourself (M11 prompt 5A)
 
@@ -651,7 +732,7 @@ pwsh infra\hooks\verify-media.ps1 -RequireReady
 
 The bot automatically requests the screen-sharing role at ceremony opening,
 updates the same agenda/current-speaker/coverage or retro board, and gives up
-the role when it ends. Observe **Board** state in the Live console; a share
+the role when it ends. Observe **Board** state in the Live tab of Standups; a share
 failure must not stop speech. Native completion explicitly says notes are not
 saved. Disconnect/reconnect and observe resumption; end the actual Teams meeting
 and verify the matching session's single normal end path. An unbound, other-team

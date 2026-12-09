@@ -40,14 +40,17 @@ export function SessionTimeline({ session }: { session: Session }) {
         </Badge>
       }
     >
-      <div className="grid gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <div className="flex flex-wrap gap-8">
           {metric('Latency p50', `${session.p50LatencyMs || '–'} ms`)}
           {metric('Latency p95', `${session.p95LatencyMs || '–'} ms`)}
           {metric('Questions asked', String(session.questionsAsked))}
           {metric('Timebox', `${session.standupMinutes} min`)}
         </div>
-        <ol aria-label="Events" className="relative grid gap-3 border-l border-line pl-5">
+        <ol
+          aria-label="Events"
+          className="relative grid grid-cols-[minmax(0,1fr)] gap-3 border-l border-line pl-5"
+        >
           {events.map((e) => (
             <li key={e.id} className="relative text-sm">
               <span
@@ -62,7 +65,7 @@ export function SessionTimeline({ session }: { session: Session }) {
                     : ''}
                 </span>
               </div>
-              <p className="mt-1 text-muted">{e.text}</p>
+              <p className="mt-1 text-muted [overflow-wrap:anywhere]">{e.text}</p>
             </li>
           ))}
         </ol>

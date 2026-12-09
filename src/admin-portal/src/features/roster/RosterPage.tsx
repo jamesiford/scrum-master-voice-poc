@@ -6,15 +6,14 @@ import { useApiQuery } from '../../hooks/useApiQuery';
 import { Badge } from '../../ui/Badge';
 import { Button } from '../../ui/Button';
 import { EmptyState } from '../../ui/Feedback';
-import { PageHeader } from '../../ui/PageHeader';
 import { Table } from '../../ui/Table';
 import { QueryStatus } from '../QueryStatus';
 
 /**
- * Roster page (SPEC 13). DEMO: members come from the seed file; PROD: the Azure DevOps team.
- * @returns The page.
+ * Roster (SPEC 13), shown as a tab of the Team page. DEMO: members come from the seed file; PROD: the Azure DevOps team.
+ * @returns The roster.
  */
-export function RosterPage() {
+export function RosterPanel() {
   const teamId = useTeamId();
   const roster = useApiQuery((signal) => getRoster(teamId, signal), teamId);
   const sync = useApiAction(() => syncRoster(teamId));
@@ -26,20 +25,19 @@ export function RosterPage() {
 
   return (
     <>
-      <PageHeader
-        title="Roster"
-        description="The people the agent calls on, in speaking order. Local edits survive a sync."
-        actions={
-          <Button
-            variant="primary"
-            icon={<RefreshCw className="size-4" />}
-            disabled={sync.busy}
-            onClick={() => void onSync()}
-          >
-            Sync roster
-          </Button>
-        }
-      />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="max-w-2xl text-sm text-muted">
+          The people the agent calls on, in speaking order. Local edits survive a sync.
+        </p>
+        <Button
+          variant="primary"
+          icon={<RefreshCw className="size-4" />}
+          disabled={sync.busy}
+          onClick={() => void onSync()}
+        >
+          Sync roster
+        </Button>
+      </div>
       <div className="grid gap-6">
         <QueryStatus loading={roster.loading || sync.busy} error={sync.error ?? roster.error} />
         {roster.data?.length === 0 && (
